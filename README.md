@@ -17,7 +17,11 @@ apple-touch-icon.png
 favicon.png
 ```
 
-Then enable Pages on the repo. Install only works over **https** — the GitHub Pages URL, not a downloaded file.
+Live URL: **https://motbuchanan.github.io/row/**
+
+Enable it under Settings -> Pages -> Source: `main` branch, `/ (root)`.
+
+Install only works over **https** (the Pages URL), never from a downloaded file.
 
 ## Installing
 
