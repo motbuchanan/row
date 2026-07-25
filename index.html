@@ -863,6 +863,32 @@ body.light .nav-btn.active { text-shadow:none; }
 .theme-toggle:active { transform:scale(0.95); }
 .theme-toggle svg { width:13px; height:13px; }
 
+
+/* ── v10: teaching diagrams ── */
+.concept-diagram {
+  margin:0 0 1.4rem; padding:1rem;
+  background:linear-gradient(160deg, rgba(255,255,255,0.03), transparent);
+  border:1px solid var(--border); border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
+  animation:fadeUp 0.5s cubic-bezier(0.22,0.9,0.36,1) 0.18s both;
+}
+.concept-diagram svg { width:100%; height:auto; display:block; }
+.cd-caption {
+  font-family:var(--font-h); font-size:0.62rem; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--muted); text-align:center;
+  margin-top:0.6rem;
+}
+.cd-label { font-family:var(--font-b); font-size:11px; font-weight:500; }
+.cd-label-h { font-family:var(--font-h); font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; }
+body.light .concept-diagram { background:linear-gradient(160deg, rgba(30,40,60,0.03), transparent); }
+
+/* diagram animation primitives */
+@keyframes cdDash { to { stroke-dashoffset:-14; } }
+@keyframes cdPulseFill { 0%,100% { opacity:0.85; } 50% { opacity:1; } }
+@keyframes cdFlow { to { stroke-dashoffset:-20; } }
+.cd-flow { stroke-dasharray:6 6; animation:cdFlow 1.1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .cd-flow { animation:none; } }
+
 /* ── v8: verdict marks on choice buttons ── */
 .choice-btn { position:relative; padding-right:3.1rem; }
 .verdict-mark {
@@ -1056,7 +1082,7 @@ body.light .ib-btn { color:#ffffff; }
     </div>
 
     <div class="home-privacy">Scores stay on this device only. Nothing is transmitted or shared.</div>
-    <div class="version-badge" onclick="toastVersion()">v9.0 · May 26</div><button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+    <div class="version-badge" onclick="toastVersion()">v11.0 · May 26</div><button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <span id="theme-label">Light Mode</span>
     </button>
@@ -2332,6 +2358,200 @@ const DECK3_SCENARIOS = [
 
 ];
 
+
+// ═══════════════════════════════════════════════════════════
+// v10: TEACHING DIAGRAMS
+// Hand-built inline SVG in the app palette. Keyed by scenario id.
+// Colors resolve from a small palette that flips with theme.
+// ═══════════════════════════════════════════════════════════
+function dPal() {
+  const light = document.body.classList.contains('light');
+  return light ? {
+    ink:'#12161f', sub:'#5c6474', line:'#c7cedb', panel:'#eef1f6',
+    gold:'#9c7a08', goldlt:'#b8912a', blue:'#2563a8', green:'#2c6e4a',
+    red:'#b03030', teal:'#0e7a6c', earth:'#c9b48a', earthd:'#a8895a',
+    pipe:'#6b7686', stroke:'#8b94a6'
+  } : {
+    ink:'#f4f7fc', sub:'#9aa3b4', line:'#2e3340', panel:'#1a1d24',
+    gold:'#c8960a', goldlt:'#e8b020', blue:'#5a9fd4', green:'#5a9870',
+    red:'#c04545', teal:'#2ab09e', earth:'#5a4a30', earthd:'#3d3220',
+    pipe:'#8b94a6', stroke:'#6a7280'
+  };
+}
+
+// ── Easement cross-section: permanent vs temporary ROW over buried pipe ──
+function diagEasement() {
+  const p = dPal();
+  const light = document.body.classList.contains('light');
+  const uid = 'ez';
+  return `<svg viewBox="0 0 320 210" role="img" aria-label="Easement cross-section diagram">
+    <defs>
+      <linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${light ? '#dce8f5' : '#1a2434'}"/>
+        <stop offset="1" stop-color="${light ? '#eef4fb' : '#12161f'}"/>
+      </linearGradient>
+      <linearGradient id="${uid}-earth" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${light ? '#cdb890' : '#4a3d26'}"/>
+        <stop offset="1" stop-color="${light ? '#b39d6f' : '#2a2114'}"/>
+      </linearGradient>
+      <linearGradient id="${uid}-perm" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${p.goldlt}" stop-opacity="0.65"/>
+        <stop offset="1" stop-color="${p.gold}" stop-opacity="0.35"/>
+      </linearGradient>
+      <radialGradient id="${uid}-pipe" cx="0.35" cy="0.3" r="0.85">
+        <stop offset="0" stop-color="${light ? '#c8d0dc' : '#c2ccda'}"/>
+        <stop offset="0.5" stop-color="${p.pipe}"/>
+        <stop offset="1" stop-color="${light ? '#5a6472' : '#3a424e'}"/>
+      </radialGradient>
+      <filter id="${uid}-soft" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="${light ? 0.18 : 0.5}"/>
+      </filter>
+      <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="2.4" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- sky + earth -->
+    <rect x="10" y="26" width="300" height="66" fill="url(#${uid}-sky)" rx="3"/>
+    <rect x="10" y="92" width="300" height="94" fill="url(#${uid}-earth)" rx="3"/>
+    <!-- soil texture strata -->
+    <g stroke="${light ? '#00000018' : '#00000030'}" stroke-width="1">
+      <line x1="14" y1="112" x2="306" y2="112" stroke-dasharray="2 9"/>
+      <line x1="14" y1="134" x2="306" y2="134" stroke-dasharray="2 13"/>
+      <line x1="14" y1="158" x2="306" y2="158" stroke-dasharray="2 8"/>
+    </g>
+    <!-- ground line with highlight -->
+    <line x1="10" y1="92" x2="310" y2="92" stroke="${p.ink}" stroke-width="2.5"/>
+    <line x1="10" y1="90.5" x2="310" y2="90.5" stroke="${light ? '#ffffff88' : '#ffffff22'}" stroke-width="1"/>
+
+    <!-- grass tufts on surface -->
+    <g stroke="${p.green}" stroke-width="1.5" opacity="0.8" fill="none">
+      <path d="M232 91 q-2 -6 1 -9 M236 91 q1 -6 4 -8 M240 91 q3 -5 2 -9"/>
+      <path d="M258 91 q-2 -6 1 -9 M262 91 q1 -6 4 -8"/>
+    </g>
+    <!-- little house -->
+    <g filter="url(#${uid}-soft)">
+      <path d="M280 90 v-11 h13 v11" fill="none" stroke="${p.sub}" stroke-width="1.5"/>
+      <path d="M278 79 l8.5 -7 l8.5 7 z" fill="${light ? '#d8c9a8' : '#3a3020'}" stroke="${p.sub}" stroke-width="1.5"/>
+    </g>
+
+    <!-- temporary construction band -->
+    <rect x="42" y="72" width="176" height="20" fill="${p.blue}" opacity="0.22" rx="2"/>
+    <line x1="42" y1="72" x2="42" y2="92" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <line x1="218" y1="72" x2="218" y2="92" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <!-- permanent band over pipe, gradient + glow -->
+    <rect x="100" y="72" width="60" height="20" fill="url(#${uid}-perm)" rx="2" filter="url(#${uid}-glow)"/>
+    <line x1="100" y1="46" x2="100" y2="156" stroke="${p.gold}" stroke-width="1.5" opacity="0.9"/>
+    <line x1="160" y1="46" x2="160" y2="156" stroke="${p.gold}" stroke-width="1.5" opacity="0.9"/>
+
+    <!-- buried pipe: dimensional -->
+    <g filter="url(#${uid}-soft)">
+      <circle cx="130" cy="126" r="17" fill="url(#${uid}-pipe)"/>
+      <circle cx="130" cy="126" r="17" fill="none" stroke="${light ? '#4a5260' : '#20262e'}" stroke-width="2"/>
+      <circle cx="130" cy="126" r="9" fill="${light ? '#1a1e26' : '#0d0f14'}"/>
+      <circle cx="130" cy="126" r="9" fill="none" stroke="${p.goldlt}" stroke-width="1.5" opacity="0.7"/>
+      <!-- animated product flow -->
+      <line class="cd-flow" x1="121" y1="126" x2="139" y2="126" stroke="${p.goldlt}" stroke-width="3" stroke-linecap="round"/>
+      <!-- specular highlight -->
+      <ellipse cx="124" cy="119" rx="4" ry="2.5" fill="#ffffff" opacity="${light ? 0.55 : 0.35}"/>
+    </g>
+
+    <!-- permanent ROW bracket + label (top) -->
+    <text x="130" y="18" text-anchor="middle" class="cd-label-h" fill="${p.gold}" filter="url(#${uid}-glow)">Permanent ROW</text>
+    <path d="M100 34 h60 M100 30 v8 M160 30 v8" stroke="${p.gold}" stroke-width="1.5" fill="none"/>
+
+    <!-- surface-use note -->
+    <text x="264" y="52" text-anchor="middle" class="cd-label" fill="${p.sub}">owner keeps</text>
+    <text x="264" y="65" text-anchor="middle" class="cd-label" fill="${p.sub}">surface use</text>
+    <text x="130" y="130" text-anchor="middle" class="cd-label" fill="${light ? '#e8b020' : '#e8b020'}" opacity="0.9" font-size="9">product</text>
+
+    <!-- temporary bracket + label (bottom) -->
+    <path d="M42 180 h176 M42 176 v8 M218 176 v8" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+    <text x="130" y="200" text-anchor="middle" class="cd-label" fill="${p.blue}">Temporary construction workspace (expires)</text>
+  </svg>`;
+}
+
+function diagSplitEstate() {
+  const p = dPal();
+  const light = document.body.classList.contains('light');
+  const uid = 'se';
+  return `<svg viewBox="0 0 320 200" role="img" aria-label="Split estate diagram">
+    <defs>
+      <linearGradient id="${uid}-surf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${p.green}" stop-opacity="${light ? 0.28 : 0.34}"/>
+        <stop offset="1" stop-color="${p.green}" stop-opacity="${light ? 0.12 : 0.14}"/>
+      </linearGradient>
+      <linearGradient id="${uid}-min" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${light ? '#c9b48a' : '#4a3d26'}" stop-opacity="${light ? 0.5 : 0.5}"/>
+        <stop offset="1" stop-color="${light ? '#a8895a' : '#2a2114'}" stop-opacity="${light ? 0.5 : 0.6}"/>
+      </linearGradient>
+      <linearGradient id="${uid}-pipe" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="${p.gold}"/>
+        <stop offset="0.5" stop-color="${p.goldlt}"/>
+        <stop offset="1" stop-color="${p.gold}"/>
+      </linearGradient>
+      <filter id="${uid}-soft" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="${light ? 0.16 : 0.45}"/>
+      </filter>
+      <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="2" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- surface estate -->
+    <rect x="18" y="20" width="284" height="60" rx="5" fill="url(#${uid}-surf)" stroke="${p.green}" stroke-width="1.5" filter="url(#${uid}-soft)"/>
+    <text x="32" y="42" class="cd-label-h" fill="${p.green}">Surface Estate</text>
+    <text x="32" y="60" class="cd-label" fill="${p.sub}">Owner A — controls your ROW</text>
+    <!-- house + field icons -->
+    <g stroke="${p.green}" stroke-width="1.5" fill="none" opacity="0.85">
+      <path d="M256 62 l11 -9 l11 9 M259 62 v-8 h16 v8"/>
+      <path d="M232 62 q-2 -7 1 -10 M236 62 q1 -7 4 -9"/>
+    </g>
+
+    <!-- pipeline crossing surface, glowing -->
+    <g filter="url(#${uid}-glow)">
+      <rect x="18" y="93" width="284" height="7" rx="3.5" fill="url(#${uid}-pipe)"/>
+      <line class="cd-flow" x1="26" y1="96.5" x2="294" y2="96.5" stroke="${light ? '#fff' : '#fff'}" stroke-width="1.5" opacity="0.5"/>
+    </g>
+    <text x="160" y="116" text-anchor="middle" class="cd-label" fill="${p.gold}">pipeline crosses the surface</text>
+
+    <!-- division line -->
+    <line x1="18" y1="126" x2="302" y2="126" stroke="${p.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+    <!-- mineral estate -->
+    <rect x="18" y="130" width="284" height="60" rx="5" fill="url(#${uid}-min)" stroke="${p.stroke}" stroke-width="1.5" filter="url(#${uid}-soft)"/>
+    <text x="32" y="152" class="cd-label-h" fill="${p.goldlt}">Mineral Estate</text>
+    <text x="32" y="170" class="cd-label" fill="${p.sub}">Owner B — separate interest below</text>
+    <!-- mineral deposits with glow -->
+    <g filter="url(#${uid}-glow)">
+      <circle cx="250" cy="160" r="3.5" fill="${p.goldlt}"/>
+      <circle cx="266" cy="170" r="3" fill="${p.goldlt}"/>
+      <circle cx="258" cy="178" r="3.5" fill="${p.goldlt}"/>
+      <circle cx="276" cy="156" r="2.5" fill="${p.goldlt}"/>
+      <circle cx="272" cy="172" r="2.5" fill="${p.goldlt}"/>
+    </g>
+  </svg>`;
+}
+
+// Registry: scenario id -> {fn, caption}
+const DIAGRAMS = {
+  // Easement concept appears on the existing-easement and ROW-scope cards
+  'f1a': { fn:diagEasement, cap:'Permanent ROW is a fixed legal width. Temporary workspace expires.' },
+  'd1':  { fn:diagEasement, cap:'What the easement grants: permanent access over a defined strip.' },
+  // Split estate
+  'f2a': { fn:diagSplitEstate, cap:'Surface and minerals can be owned separately.' },
+  'x11': { fn:diagSplitEstate, cap:'Severed minerals: a second owner below the surface.' }
+};
+
+function diagramFor(id) {
+  const d = DIAGRAMS[id];
+  if (!d) return '';
+  return '<div class="concept-diagram">' + d.fn() +
+    '<div class="cd-caption">' + d.cap + '</div></div>';
+}
+
 // ═══════════════════════════════════════════════════════════
 // ENGINE
 // ═══════════════════════════════════════════════════════════
@@ -2587,6 +2807,7 @@ function renderScenario() {
     <div class="scenario-situation">${s.situation}</div>
     <div class="scenario-context ${activeDeck.ctxCls}">${s.context}</div>
     <div class="${calloutCls}">${s.concept}</div>
+    ${diagramFor(s.id)}
     <div class="q-label">— What do you do?</div>
     <div class="choices">
       ${s.choices.map((c,i) => `<button class="choice-btn ${activeDeck.hoverCls}" onclick="pick(${i})">${c.text}</button>`).join('')}
@@ -2814,6 +3035,7 @@ function renderStudy() {
     '<div class="scenario-situation">' + s.situation + '</div>' +
     '<div class="scenario-context ' + cfg.ctxCls + '">' + s.context + '</div>' +
     '<div class="' + calloutCls + '">' + s.concept + '</div>' +
+    diagramFor(s.id) +
     '<div class="q-label">\u2014 Tap any answer to reveal</div>' +
     '<div class="choices">' +
     s.choices.map((ch,i) => '<button class="choice-btn ' + cfg.hoverCls + '" onclick="studyReveal(' + i + ')">' + ch.text + '</button>').join('') +
@@ -2913,7 +3135,7 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
-function toastVersion() { toast('v9.0 \u00b7 May 26 \u00b7 59 scenarios \u00b7 installable PWA \u00b7 Ohio edition'); }
+function toastVersion() { toast('v11.0 \u00b7 May 26 \u00b7 59 scenarios \u00b7 polished diagrams \u00b7 Ohio edition'); }
 
 // ─── Theme ───
 function applyTheme(mode) {

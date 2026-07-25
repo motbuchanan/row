@@ -1,6 +1,6 @@
 /* Right-of-Way Agent — Field Training
    Cache key MUST match the in-app version badge on every deploy. */
-const CACHE = 'row-training-v9.0';
+const CACHE = 'row-training-v11.0';
 
 const ASSETS = [
   './',
