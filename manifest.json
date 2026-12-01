@@ -1,5 +1,5 @@
 {
-  "name": "Right-of-Way Agent \u2014 Field Training",
+  "name": "Right-of-Way Agent: Field Training",
   "short_name": "ROW Training",
   "description": "Scenario-based training for Right-of-Way Agents in oil and gas pipeline work, built on Ohio law and practice.",
   "id": "/row/",
@@ -35,15 +35,15 @@
   ],
   "shortcuts": [
     {
-      "name": "Deck 01 \u2014 Into the Field",
+      "name": "Deck 01: Into the Field",
       "url": "./index.html?deck=intro"
     },
     {
-      "name": "Deck 02 \u2014 Title & Legal",
+      "name": "Deck 02: Title & Legal",
       "url": "./index.html?deck=adv"
     },
     {
-      "name": "Deck 03 \u2014 Advanced Field",
+      "name": "Deck 03: Advanced Field",
       "url": "./index.html?deck=deck3"
     },
     {
