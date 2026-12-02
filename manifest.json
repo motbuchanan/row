@@ -1,14 +1,14 @@
 {
-  "name": "Right-of-Way Agent: Field Training",
+  "name": "Right-of-Way Agent: Ohio Pipeline Training",
   "short_name": "ROW Training",
-  "description": "Scenario-based training for Right-of-Way Agents in oil and gas pipeline work, built on Ohio law and practice.",
+  "description": "Work a pipeline route tract by tract and make the calls a right-of-way agent makes. Built on Ohio law and practice.",
   "id": "/row/",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#d9e6d3",
-  "theme_color": "#d9e6d3",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "categories": [
     "education",
     "productivity"
@@ -35,19 +35,19 @@
   ],
   "shortcuts": [
     {
-      "name": "Deck 01: Into the Field",
+      "name": "Sheet 1: Into the field",
       "url": "./index.html?deck=intro"
     },
     {
-      "name": "Deck 02: Title & Legal",
+      "name": "Sheet 2: Title and legal",
       "url": "./index.html?deck=adv"
     },
     {
-      "name": "Deck 03: Advanced Field",
+      "name": "Sheet 3: Advanced field",
       "url": "./index.html?deck=deck3"
     },
     {
-      "name": "Deck 04: Easement & Land",
+      "name": "Sheet 4: Easement and land",
       "url": "./index.html?deck=deck4"
     }
   ]

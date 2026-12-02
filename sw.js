@@ -1,6 +1,6 @@
-/* Right-of-Way Agent: Field Training
+/* Right-of-Way Agent: Ohio Pipeline Training
    Cache key MUST match the in-app version badge on every deploy. */
-const CACHE = 'row-training-v14.1';
+const CACHE = 'row-training-v15.2';
 
 const ASSETS = [
   './',
@@ -11,13 +11,10 @@ const ASSETS = [
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon.png',
-  './barlow-300.woff2',
   './barlow-400.woff2',
   './barlow-500.woff2',
-  './barlow-condensed-400.woff2',
   './barlow-condensed-600.woff2',
-  './barlow-condensed-700.woff2',
-  './barlow-condensed-900.woff2'
+  './barlow-condensed-700.woff2'
 ];
 
 self.addEventListener('install', e => {

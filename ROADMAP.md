@@ -1,9 +1,32 @@
-# Right-of-Way Agent: Field Training · ROADMAP
+# Right-of-Way Agent: Ohio Pipeline Training · ROADMAP
 
 ## State
-- Version: v14.1 · Dec 2 (2026)
+- Version: v15.2 · Dec 2 (2026)
 - Live: https://motbuchanan.github.io/row/ (own repo; the personal site links to it, it is not copied in)
-- 71 scenarios, 4 decks, Role Guide, 30-term glossary, practice modes, Concepts gallery with 5 diagrams
+- 71 tracts on 4 alignment sheets (the four decks), the Book (the job, 30 words, 5 drawings), flashcards, review notes
+
+## Shipped in v15.2 (Dec 2 2026): voice pass on Sheets 3 and 4
+- Feedback and the closing rule on all 25 tracts of Sheets 3 and 4 rewritten the same way as Sheets 1 and 2, from each tract's own facts, with no new legal claims
+- Sheet 3: on 5 tracts (T-302, T-305, T-307, T-311, T-313) one wrong choice now escalates to the wrong person, so the right answer is not the only one that sends it up
+- Sheet 3 situation text: missing apostrophes fixed and the recording tract's opening rewritten. Two wrong choices (T-301, T-309) no longer announce a bad motive
+- Fixed after a separate copy review: T-313 had come to teach silence in the face of an inducement, which contradicted T-109; several feedback lines that overstated the old text (depth law, stop authority, release) brought back in line
+
+## Shipped in v15.1 (Dec 2 2026): voice pass on Sheets 1 and 2
+- Feedback and the closing rule on all 46 tracts of Sheets 1 and 2 rewritten from each tract's own facts: what happens next and who owns it, in place of verdicts and "X, not Y" morals. No legal claims were added
+- Sheet 2: on 11 tracts where the right answer is to flag or escalate, one wrong choice now escalates too, to the wrong person or too late, so "the one that says flag it" is no longer a giveaway
+
+## Shipped in v15.0 (Dec 2 2026): rebuilt from a blank page
+- Why: the v13 and v14 look was a skin over the old layout and read as machine-made (same stacked boxes on every screen, stock nav icons, a scripted tour)
+- The app is now the pipeline route. Home is a land status map: a yellow line through parcels, each parcel a tract holding one decision. Green is cleared, red is open, white is not worked. The four decks are four alignment sheets joined by a match line
+- Tap a tract to work it, or be dealt ten at random. A wrong answer leaves the tract open until it is reworked. A finished run is a line list with no score (the old three-axis score could read 100 on a run with five wrong)
+- Each tract opens with its own piece of the map. Answer order is shuffled every time (the right answer used to sit in slot B on 54 of 71)
+- The phone's back button returns to the Line. A double tap cannot answer the next tract blind. Note drafts are saved as they are typed
+- Copy pass: 48 feedback openers that restated the verdict cut; six feedback lines and two tracts (T-104, T-310) corrected after a separate reviewer's pass; every correct answer shortened (it was the longest choice on all 71; now on 28), and about 30 colons that stood in for "because" rewritten
+- Three-word nav (Line, Book, About). Practice, Help, the tour, the wizard, dark mode, the install banner and the score chips are gone. Rework replaces missed-card review; reading a sheet in order replaces Study Mode
+- Glossary is a searchable dictionary. The job guide is running text
+- Progress is stored per tract (store field `cards`); old missed cards carry over as open items. Notes, best scores and the store key are unchanged
+- White sheet, ink line, pipeline yellow, survey pink for the current tract. New icons and share image drawn from the map
+- Fonts trimmed to four files in use (Barlow 400/500, Barlow Condensed 600/700). The other three woff2 files in the repo are no longer loaded and can be deleted
 
 ## Shipped in v14.1 (Dec 2 2026)
 - The review link (?review) now plays the first-run tour before landing on About & Sources, so a reviewer sees what a new user is told first. Replay the tour button added to the review section
@@ -53,14 +76,14 @@
 - Offline, no accounts, no tracking, scores stay on the device
 - Not added on purpose: logins, multiplayer, streaks, generated scenarios
 
-## Open queue (pass for the personal site)
-1. Look follow-ups: older style rules under the v13 block can be pruned; Role Guide, Glossary and Help are still stacked boxes
-2. Waiting on a working agent's review notes. Fold them in before the app goes on the personal site
-3. A working ROW professional or Ohio real estate attorney has not reviewed the content yet. Re-check dower (ORC 2103.02) each year: repeal bills passed the Ohio House in 2018 and 2019 and died in the Senate
-4. Known weakness to fix in a content pass: on most cards the correct answer is the longest choice
-5. Site wiring: Learn folder tile to the live URL, card copy, three screenshots and one short clip
-6. Closed by Deck 04 except valuation method and plat reading. Original list: content gaps found against IRWA Course 100/200/800 series and the OSU Extension pipeline fact sheets: what the easement's own clauses mean (width, depth of cover, number of lines, abandonment, restoration); farmland construction (topsoil, drain tile, depth); an oil and gas lease that already grants or blocks pipeline rights; how offers are valued; reading a plat or alignment sheet; the Ohio appropriation steps in order
-7. Ideas parked: readiness summary across decks, glossary search, lien stack diagram, water crossing permit diagram, negotiation ladder diagram
+## Open queue
+1. Waiting on a working agent's review notes. Fold them in before the app goes on the personal site
+2. A working ROW professional or Ohio real estate attorney has not reviewed the content yet. Re-check dower (ORC 2103.02) each year
+3. The About text is a draft. The builder rewrites it in his own words
+4. All four sheets have had a voice pass on feedback. Situations and rule text were only lightly touched. Use the reviewer's real details to vary them
+5. Not verified to primary text: burden wording on the last Sheet 4 tract, valves and test stations, some ANR-31 details
+6. Site wiring: tile to the live URL, card copy, three screenshots and one short clip
+7. Ideas parked: valuation method and plat reading tracts, lien stack drawing, water crossing permit drawing
 
 ## Update rule
 Bump together: `<meta name="build">` in index.html, the fallback string beside BUILD in the script, and `const CACHE` in sw.js.
