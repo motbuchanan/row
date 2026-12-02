@@ -2,14 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
 <title>Right-of-Way Agent: Field Training for Ohio Pipeline Work</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d0e10" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#eef1f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#d9e6d3">
 <link rel="canonical" href="https://motbuchanan.github.io/row/">
-<meta name="build" content="v12.0 · Dec 1">
-<meta name="description" content="Scenario-based training for Right-of-Way Agents in oil and gas pipeline work, built on Ohio law and practice.">
+<meta name="build" content="v14.1 · Dec 2">
+<meta name="description" content="A free trainer for the right-of-way agent job on Ohio pipeline projects: 71 scenarios on conduct, title, easements, farmland and the taking process.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Right-of-Way Agent: Field Training">
+<meta property="og:description" content="Make the calls a pipeline right-of-way agent makes in Ohio. 71 scenarios, a glossary and five diagrams. Free, works offline.">
+<meta property="og:url" content="https://motbuchanan.github.io/row/">
+<meta property="og:image" content="https://motbuchanan.github.io/row/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -48,6 +53,9 @@
   /* Deck 03 color system */
   --teal:      #1a8a7a;
   --teal-lt:   #2ab09e;
+  /* Deck 04: survey flagging orange */
+  --flag:      #c2551f;
+  --flag-lt:   #ef8a4a;
   --red2:      #a83040;
   --red2-lt:   #d04060;
   --purple:    #6040a0;
@@ -925,9 +933,6 @@ body.light .concept-diagram { background:linear-gradient(160deg, rgba(30,40,60,0
 /* diagram animation primitives */
 @keyframes cdDash { to { stroke-dashoffset:-14; } }
 @keyframes cdPulseFill { 0%,100% { opacity:0.85; } 50% { opacity:1; } }
-@keyframes cdFlow { to { stroke-dashoffset:-20; } }
-.cd-flow { stroke-dasharray:6 6; animation:cdFlow 1.1s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .cd-flow { animation:none; } }
 
 /* ── v8: verdict marks on choice buttons ── */
 .choice-btn { position:relative; padding-right:3.1rem; }
@@ -1010,7 +1015,7 @@ body.light .ib-btn { color:#ffffff; }
 @media (display-mode: standalone) {
   .scenario-header { padding-top:calc(0.9rem + env(safe-area-inset-top)); }
   #home-screen, #guide-screen, #glossary-screen, #help-screen,
-  #practice-screen, #concepts-screen, #results-screen { padding-top:calc(1.5rem + env(safe-area-inset-top)); }
+  #practice-screen, #concepts-screen, #about-screen, #results-screen { padding-top:calc(1.5rem + env(safe-area-inset-top)); }
   .bottom-nav { padding-bottom:env(safe-area-inset-bottom); }
   #theme-fab { top:calc(0.75rem + env(safe-area-inset-top)); }
 }
@@ -1023,9 +1028,319 @@ body.light .ib-btn { color:#ffffff; }
   }
 }
 
+
+/* ── v12.1: Deck 04 ── */
+.label-deck4  { color: var(--flag-lt); }
+.fill-deck4   { background: linear-gradient(90deg, var(--flag), var(--flag-lt)); }
+.ctx-deck4    { border-left: 3px solid var(--flag); }
+.deck4-hover:hover { border-color: var(--flag); background: rgba(194,85,31,0.06); }
+.deck4-hover:hover::before { background: var(--flag); }
+.btn-next-deck4 { background: var(--flag); } .btn-next-deck4:hover { background: var(--flag-lt); }
+.rule-deck4   { border-left: 3px solid var(--flag); }
+.rl-deck4     { color: var(--flag-lt); }
+.re-deck4     { color: var(--flag-lt); }
+.ra-deck4 span { color: var(--flag-lt); }
+.rl2-deck4    { color: var(--flag-lt); }
+.br-deck4     { border: 1px solid var(--flag); color: var(--flag-lt); }
+.br-deck4:hover { background: rgba(194,85,31,0.1); }
+.deck4-card::before { background: linear-gradient(90deg, var(--flag), var(--flag-lt)); }
+.deck4-card:hover { box-shadow: 0 12px 32px rgba(194,85,31,0.2); }
+.deck4-card .deck-num { color: var(--flag-lt); }
+.deck4-card .deck-pill { background: rgba(194,85,31,0.15); color: var(--flag-lt); }
+.deck-card.deck4-card { box-shadow:inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 24px rgba(0,0,0,0.45), 0 0 32px -14px rgba(194,85,31,0.35); }
+.pb-flag { border:1px solid var(--flag); color:var(--flag-lt); }
+.pb-flag:hover { background:rgba(194,85,31,0.1); }
+.c-flag { background:rgba(194,85,31,0.2); color:var(--flag-lt); }
+.c-grn  { background:rgba(58,112,80,0.25); color:var(--green-lt); }
+.ar-0e .axis-row-name, .ar-0e .axis-pct { color: var(--flag-lt); }
+.ar-0e .bar-fill { background: linear-gradient(90deg, var(--flag), var(--flag-lt)); }
+body.light { --flag:#a8430f; --flag-lt:#9a3d0c; }
+.nav-btn { padding-left:0.15rem; padding-right:0.15rem; min-width:0; }
+@media (max-width:340px) { .nav-btn { font-size:0.52rem; letter-spacing:0.06em; } }
+
+/* ══════════════════════════════════════════════════════════
+   v13 LOOK: the surveyor's field book
+   Ground: eye-ease green ledger paper with blue rules and a red margin.
+   Accents: pipeline-marker yellow (the utility color code for gas and oil),
+   blueline ink, red pencil, green ink.
+   Motifs: stationing along a centerline for progress, a recorder's stamp for the verdict,
+   a drawing title block on the cover.
+   ══════════════════════════════════════════════════════════ */
+body.v13 {
+  --post:#f5c400; --ink:#16222e; --rule:rgba(31,78,140,0.16); --margin:rgba(179,38,30,0.38);
+  --ok-ink:#1e6b3c; --no-ink:#b3261e;
+}
+body.v13.light {
+  --bg:#d9e6d3; --surface:#e6efe1; --card:#eef5ea; --border:#8ea390;
+  --white:#16222e; --cream:#22313d; --muted:#4d5d66;
+  --gold:#6b5200; --gold-lt:#6b5200; --blue:#1f4e8c; --blue-lt:#1f4e8c;
+  --amber:#8a4b0a; --amber-lt:#8a4b0a; --green:#1e6b3c; --green-lt:#1e6b3c;
+  --teal:#0b6558; --teal-lt:#0b6558; --steel:#3c4f63; --danger:#b3261e;
+  --red2:#9a2338; --red2-lt:#9a2338; --purple:#4d3a86; --purple-lt:#4d3a86;
+  --flag:#a8430f; --flag-lt:#a8430f;
+}
+body.v13:not(.light) {
+  --ink:#e9efe9; --rule:rgba(160,190,215,0.09); --margin:rgba(225,110,100,0.30);
+  --bg:#1b1f1e; --surface:#222725; --card:#272d2b; --border:#46504c;
+  --white:#eef3ee; --cream:#d6dfd8; --muted:#8f9c96;
+  --ok-ink:#6fcf97; --no-ink:#ff8a80;
+}
+body.v13 * { box-shadow:none !important; text-shadow:none !important; }
+body.v13 [class] { letter-spacing:0; }
+@keyframes fadeUp { from { opacity:1; transform:none; } to { opacity:1; transform:none; } }
+@keyframes shimmer { from { opacity:0; } to { opacity:0; } }
+
+/* the page: ruled ledger paper */
+body.v13, body.v13 .screen, body.v13 #home-screen, body.v13 #guide-screen, body.v13 #glossary-screen,
+body.v13 #help-screen, body.v13 #practice-screen, body.v13 #concepts-screen, body.v13 #results-screen, body.v13 #scenario-screen {
+  background-color:var(--bg) !important;
+  background-image:
+    linear-gradient(90deg, transparent 17px, var(--margin) 17px, var(--margin) 18.5px, transparent 18.5px),
+    repeating-linear-gradient(180deg, transparent 0, transparent 27px, var(--rule) 27px, var(--rule) 28px) !important;
+  background-attachment:local !important;
+}
+body.v13 #home-screen::before, body.v13 #home-screen::after { display:none !important; }
+body.v13 #home-screen { padding-left:1.9rem; padding-right:1.1rem; justify-content:flex-start; padding-top:3.2rem; }
+body.v13 .home-inner { text-align:left; }
+
+/* cover: title block */
+body.v13 .home-eyebrow { font-family:var(--font-b); font-size:0.78rem; font-weight:500; text-transform:none; color:var(--muted); margin-bottom:0.35rem; }
+body.v13 .home-title { color:var(--white); font-size:clamp(2.7rem,13.5vw,5rem); line-height:0.86; letter-spacing:-0.01em; margin-bottom:0; }
+body.v13 .home-title .line2 { color:var(--white) !important; display:block; }
+body.v13 .home-sub { display:none; }
+body.v13 .title-block {
+  display:grid; grid-template-columns:1.25fr 0.8fr 0.8fr 1.5fr; margin:0.9rem 0 1.5rem;
+  border:1.5px solid var(--ink); background:var(--card); font-family:var(--font-h);
+}
+body.v13 .title-block > div { padding:0.3rem 0.45rem 0.35rem; border-left:1.5px solid var(--ink); min-width:0; }
+body.v13 .title-block > div:first-child { border-left:none; background:var(--post); color:#151515; }
+body.v13 .title-block small { display:block; font-family:var(--font-b); font-size:0.56rem; font-weight:500; opacity:0.75; line-height:1.2; }
+body.v13 .title-block b { display:block; font-size:1.02rem; font-weight:700; line-height:1.1; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* decks: tract cards */
+body.v13 .home-deck-grid { gap:0.85rem; }
+body.v13 .deck-card {
+  background:var(--card) !important; border:1.5px solid var(--ink) !important; border-radius:2px 2px 10px 2px;
+  padding:0.85rem 0.95rem 0.7rem 3.5rem; text-align:left; position:relative; animation:none;
+  transition:transform 0.08s, background-color 0.08s;
+}
+body.v13 .deck-card::before { display:none !important; }
+body.v13 .deck-card:hover { transform:none; }
+body.v13 .deck-card:active { transform:translate(1px,2px); background:var(--surface) !important; }
+body.v13 .deck-card .deck-num {
+  position:absolute; left:0; top:0; bottom:0; width:2.6rem; display:flex; align-items:center; justify-content:center;
+  writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--font-h); font-size:0.95rem; font-weight:700;
+  text-transform:uppercase; color:#151515 !important; background:var(--post); border-left:1.5px solid var(--ink);
+}
+body.v13 .deck-card.deck-intro .deck-num { background:#9cc3ee; }
+body.v13 .deck-card.deck3-card .deck-num { background:#8fd3c4; }
+body.v13 .deck-card.deck4-card .deck-num { background:#f59a56; }
+body.v13 .deck-name { font-size:1.55rem; line-height:1; color:var(--white); margin-bottom:0.3rem; }
+body.v13 .deck-tagline { font-size:0.9rem; line-height:1.4; color:var(--cream); margin-bottom:0.5rem; }
+body.v13 .deck-pills { gap:0; margin-bottom:0.5rem; }
+body.v13 .deck-card .deck-pill {
+  background:none !important; color:var(--muted) !important; border:none; border-radius:0; padding:0 0.5rem 0 0; margin:0 0.5rem 0 0;
+  font-family:var(--font-b); font-size:0.74rem; font-weight:500; text-transform:none; border-right:1px solid var(--border);
+}
+body.v13 .deck-card .deck-pill:last-child { border-right:none; }
+body.v13 .deck-stat { border-top:1px dashed var(--border); padding-top:0.4rem; font-family:var(--font-h); font-size:0.82rem; font-weight:600; text-transform:uppercase; color:var(--white); }
+
+body.v13 .practice-bar, body.v13 .ref-btn {
+  background:transparent !important; border:none !important; border-bottom:1.5px solid var(--ink) !important; border-radius:0;
+  padding:0.7rem 0.1rem; text-align:left; transition:background-color 0.08s;
+}
+body.v13 .practice-bar:active, body.v13 .ref-btn:active { background:var(--surface) !important; }
+body.v13 .practice-bar-name, body.v13 .ref-btn-name { font-size:1.12rem; color:var(--white); text-transform:uppercase; }
+body.v13 .practice-bar-desc, body.v13 .ref-btn-desc { font-family:var(--font-b); font-size:0.8rem; text-transform:none; color:var(--muted); }
+body.v13 .home-ref-row { gap:0; }
+body.v13 .ref-btn svg { color:var(--white); }
+body.v13 .home-privacy { text-align:left; margin-top:1rem; font-size:0.78rem; }
+body.v13 .version-badge, body.v13 .theme-toggle {
+  border:1.5px solid var(--ink); border-radius:2px; color:var(--white); font-size:0.8rem; font-weight:600; background:var(--card);
+}
+body.v13 .version-badge:active, body.v13 .theme-toggle:active { transform:translate(1px,2px); }
+body.v13 #theme-fab { border:1.5px solid var(--ink) !important; border-radius:2px; background:var(--card) !important; color:var(--white); }
+body.v13 #install-banner { border:1.5px dashed var(--ink); border-radius:2px; background:var(--card); }
+
+/* in a deck: stationing along the centerline */
+body.v13 .scenario-header { background:var(--surface) !important; border-bottom:1.5px solid var(--ink); backdrop-filter:none; }
+body.v13 .header-back, body.v13 .btn-back, body.v13 .btn-home {
+  border:1.5px solid var(--ink); border-radius:2px; color:var(--white); background:var(--card); font-size:0.8rem; font-weight:600;
+}
+body.v13 .header-deck-label { font-size:0.82rem; }
+body.v13 .progress-track {
+  height:16px; border-radius:0; overflow:visible; position:relative; background:
+    repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 7px, transparent 7px, transparent 12px) center / 100% 1.5px no-repeat !important;
+}
+body.v13 .progress-fill { height:4px; margin-top:6px; border-radius:0; overflow:visible; background-image:none !important; background-color:var(--ink) !important; transition:width 0.45s cubic-bezier(0.3,1.3,0.5,1); }
+body.v13 .progress-fill::after {
+  content:''; display:block !important; position:absolute; right:-4px; top:-7px; left:auto; width:8px; height:18px; opacity:1 !important;
+  background:var(--post) !important; border:1.5px solid var(--ink); animation:none !important; transform:none !important;
+}
+body.v13 .progress-label { font-family:var(--font-h); font-size:0.82rem; font-weight:700; color:var(--white); white-space:nowrap; }
+body.v13 .scenario-body { padding-left:1.9rem; }
+body.v13 .type-badge { border:1.5px solid currentColor; border-radius:0; background:none !important; font-size:0.74rem; font-weight:700; padding:0.12rem 0.45rem; }
+body.v13 .scenario-situation { font-size:1.32rem; line-height:1.22; color:var(--white); }
+body.v13 .scenario-context {
+  background:none !important; border:none !important; border-top:1px dashed var(--border) !important; border-radius:0;
+  padding:0.75rem 0 0; color:var(--cream); font-size:1rem; line-height:1.55;
+}
+body.v13 .callout-box { background:var(--card) !important; border:1.5px solid var(--ink) !important; border-radius:2px 10px 2px 2px; color:var(--cream); }
+body.v13 .callout-box strong { color:var(--blue-lt); }
+body.v13 .q-label { font-family:var(--font-h); font-size:0.95rem; font-weight:700; color:var(--white); }
+body.v13 .choices { counter-reset:ch; }
+body.v13 .choice-btn {
+  counter-increment:ch; background:var(--card) !important; border:1.5px solid var(--ink) !important; border-radius:2px;
+  color:var(--white) !important; padding-left:3rem; text-align:left; font-size:0.98rem; line-height:1.45;
+  transition:transform 0.07s, background-color 0.07s;
+}
+body.v13 .choice-btn::before {
+  content:counter(ch, upper-alpha) !important; position:absolute; left:0; top:0; bottom:0; width:2.2rem; height:auto !important;
+  display:flex; align-items:center; justify-content:center; background:transparent !important; opacity:1 !important; transform:none !important;
+  border-right:1.5px solid var(--ink); font-family:var(--font-h); font-weight:700; font-size:1.05rem; color:var(--white);
+}
+body.v13 .choice-btn:hover { transform:none; }
+body.v13 .choice-btn:not(:disabled):active { transform:translate(1px,2px); background:var(--post) !important; color:#151515 !important; }
+body.v13 .choice-btn.sel-good { border-color:var(--ok-ink) !important; background:color-mix(in srgb, var(--ok-ink) 14%, var(--card)) !important; }
+body.v13 .choice-btn.sel-good::before { background:var(--ok-ink) !important; color:var(--bg); border-color:var(--ok-ink); }
+body.v13 .choice-btn.sel-bad { border-color:var(--no-ink) !important; background:color-mix(in srgb, var(--no-ink) 12%, var(--card)) !important; }
+body.v13 .choice-btn.sel-bad::before { background:var(--no-ink) !important; color:var(--bg); border-color:var(--no-ink); }
+body.v13 .choice-btn.rev-good { border-color:var(--ok-ink) !important; border-style:dashed !important; }
+body.v13 .choice-btn:disabled:not(.sel-good):not(.sel-bad):not(.rev-good) { opacity:0.55; }
+
+/* the verdict: a recorder's stamp */
+body.v13 .feedback-panel { background:transparent !important; border:none !important; border-top:1.5px solid var(--ink) !important; border-radius:0; padding-left:0; padding-right:0; }
+body.v13 .verdict {
+  display:inline-block; font-family:var(--font-h); font-size:1.55rem; font-weight:900; text-transform:uppercase; letter-spacing:0.04em;
+  padding:0.28rem 0.8rem 0.2rem; border:3px double currentColor; border-radius:3px; transform:rotate(-3.5deg); transform-origin:left center;
+  margin:0.35rem 0 1rem 0.2rem; background:none !important; opacity:0.92;
+}
+body.v13 .verdict::after { content:attr(data-sub); display:block; font-family:var(--font-b); font-size:0.62rem; font-weight:500; letter-spacing:0.02em; text-transform:none; border-top:1px solid currentColor; margin-top:0.12rem; padding-top:0.12rem; }
+body.v13 .verdict-good { color:var(--ok-ink) !important; }
+body.v13 .verdict-bad { color:var(--no-ink) !important; }
+body.v13 .feedback-panel.visible .verdict { animation:stampIn 0.26s cubic-bezier(0.2,0.9,0.3,1.25) both; }
+@keyframes stampIn { 0% { opacity:0; transform:rotate(-11deg) scale(2.1); } 55% { opacity:1; transform:rotate(-2.5deg) scale(0.94); } 100% { opacity:1; transform:rotate(-3.5deg) scale(1); } }
+body.v13 .feedback-text { font-size:1rem; line-height:1.6; color:var(--cream); }
+body.v13 .rule-box { background:none !important; border:1.5px dashed var(--ink) !important; border-radius:2px; padding:0.9rem 0.9rem 0.8rem; position:relative; margin-top:1.4rem; }
+body.v13 .rule-label { position:absolute; top:-0.72rem; left:0.6rem; background:var(--post); color:#151515 !important; padding:0.05rem 0.45rem; font-size:0.8rem; font-weight:700; border:1.5px solid var(--ink); }
+body.v13 .rule-text { color:var(--white); font-size:1rem; line-height:1.5; }
+body.v13 .s-chip { border-radius:0; font-size:0.74rem; font-weight:600; border:1px solid currentColor; background:none !important; }
+body.v13 .btn-next, body.v13 .btn-restart {
+  background:var(--ink) !important; color:var(--bg) !important; border:1.5px solid var(--ink) !important; border-radius:2px; font-size:1.05rem; font-weight:700;
+  transition:transform 0.07s;
+}
+body.v13 .btn-next:active, body.v13 .btn-restart:active { transform:translate(1px,2px); background:var(--post) !important; color:#151515 !important; }
+body.v13 .verdict-mark { border-radius:2px; }
+
+/* results, reference screens */
+body.v13 .results-inner { text-align:left; padding-left:0.8rem; }
+body.v13 .results-eyebrow { font-size:0.9rem; font-weight:700; }
+body.v13 .results-title { color:var(--white); }
+body.v13 .axis-results, body.v13 .axis-row, body.v13 .r-card, body.v13 .guide-block, body.v13 .term-card, body.v13 .concept-tile, body.v13 .flash-card, body.v13 .tour-card {
+  background:var(--card) !important; border-color:var(--ink) !important; border-radius:2px;
+}
+body.v13 .r-card, body.v13 .guide-block, body.v13 .term-card, body.v13 .concept-tile, body.v13 .tour-card, body.v13 .flash-card { border:1.5px solid var(--ink) !important; }
+body.v13 .axis-results { border:1.5px solid var(--ink) !important; }
+body.v13 .axis-row { border:none !important; }
+body.v13 .bar-track { border-radius:0; background:repeating-linear-gradient(90deg, var(--border) 0, var(--border) 1px, transparent 1px, transparent 10%) !important; border-bottom:1.5px solid var(--ink); }
+body.v13 .bar-fill { border-radius:0; }
+body.v13 .r-label, body.v13 .guide-section-title, body.v13 .concept-tile-title, body.v13 .ref-title { font-weight:700; }
+body.v13 .ref-title { color:var(--white); }
+body.v13 .ref-header { border-bottom:1.5px solid var(--ink); }
+body.v13 .concept-tile { animation:none; }
+body.v13 .concept-tile-title { color:var(--white) !important; }
+body.v13 .guide-block-title, body.v13 .term-name { color:var(--white); }
+body.v13 .prac-btn { border-radius:2px; border-width:1.5px; font-size:0.85rem; font-weight:700; background:var(--card); }
+body.v13 .help-action { border-radius:2px; border:1.5px solid var(--ink); background:var(--card); color:var(--white); }
+
+/* chrome */
+body.v13 .bottom-nav { background:var(--surface) !important; border-top:1.5px solid var(--ink) !important; }
+body.v13 .nav-btn { color:var(--muted); font-size:0.66rem; font-weight:600; border-top:4px solid transparent; padding-top:0.5rem; }
+body.v13 .nav-btn.active, body.v13 .nav-btn:hover { color:var(--white); }
+body.v13 .nav-btn.active { border-top-color:var(--post); background:var(--card); }
+body.v13 #toast { background:var(--ink) !important; color:var(--bg) !important; border:none !important; border-radius:2px; font-size:0.9rem; }
+body.v13 #tour-overlay { background:color-mix(in srgb, var(--bg) 92%, #000) !important; }
+@media (max-width:340px) { body.v13 .nav-btn { font-size:0.56rem; } body.v13 .title-block b { font-size:0.9rem; } }
+@media (prefers-reduced-motion: reduce) { body.v13 .feedback-panel.visible .verdict { animation:none; } body.v13 .progress-fill { transition:none; } }
+
+/* v13 fixes after first render */
+body.v13 .home-eyebrow::before, body.v13 .home-eyebrow::after { display:none !important; }
+body.v13 .title-block { grid-template-columns:0.8fr 1fr 1.6fr; }
+body.v13 .title-block > div:first-child { grid-column:1 / -1; border-bottom:1.5px solid var(--ink); display:flex; align-items:baseline; gap:0.5rem; }
+body.v13 .title-block > div:nth-child(2) { border-left:none; }
+body.v13 .title-block > div:first-child small { display:inline; }
+body.v13 .scenario-header { gap:0.6rem; }
+body.v13 .progress-track { flex:1 0 40px; min-width:40px; }
+body.v13:has(#scenario-screen.active) #theme-fab { display:none !important; }
+body.v13 .header-deck-label { flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+body.v13 .results-avg { font-family:var(--font-h); font-size:1.1rem; font-weight:600; color:var(--muted); }
+body.v13 .results-avg span { font-size:3.4rem; font-weight:900; line-height:1; color:var(--white) !important; }
+body.v13 .results-title { font-size:clamp(2.2rem,11vw,3.4rem); line-height:0.92; }
+
+/* v13 fixes after independent review */
+body.v13.light .type-ethics, body.v13.light .type-legal { color:var(--danger); }
+body.v13.light .type-nego { color:var(--purple); }
+body.v13.light .type-field { color:var(--teal); }
+body.v13.light .type-people, body.v13.light .type-deed { color:var(--green); }
+body.v13.light .type-lien { color:var(--amber); }
+body.v13.light .type-title { color:var(--gold); }
+body.v13.light .type-role { color:var(--blue); }
+body.v13 .ref-header { padding-right:3.2rem; }
+body.v13 .results-eyebrow, body.v13 .results-title, body.v13 .results-avg { text-align:left; }
+body.v13 .results-eyebrow { padding-right:3.2rem; }
+body.v13 #practice-screen { padding:1.5rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom)); }
+body.v13 .deck-card .deck-num { margin:0; }
+body.v13 .header-back, body.v13 .ib-btn { min-height:44px; }
+body.v13 .ib-close { min-width:44px; min-height:44px; }
+body.v13 .vm-good { background:var(--ok-ink); color:var(--bg); }
+body.v13 .vm-bad { background:var(--no-ink); color:var(--bg); }
+body.v13 .vm-reveal { border-color:var(--ok-ink); color:var(--ok-ink); background:transparent; }
+body.v13 .verdict { opacity:1; }
+body.v13 .verdict::after { font-size:0.7rem; }
+body.v13:not(.light) { --green:#6fcf97; --green-lt:#6fcf97; }
+body.v13 .wiz-opt, body.v13 .study-nav button { background:var(--card) !important; border:1.5px solid var(--ink) !important; border-radius:2px; color:var(--white); }
+body.v13 .wiz-opt { font-family:var(--font-b); }
+body.v13 .wiz-rec { background:none; border:1.5px dashed var(--ink); border-radius:2px; }
+body.v13 .tour-next, body.v13 .ib-btn { background:var(--ink) !important; color:var(--bg) !important; border-radius:2px; }
+body.v13 .flash-term { color:var(--white); }
+body.v13 .choices .choice-btn, body.v13 .verdict-mark, body.v13 .s-chip, body.v13 .practice-bar, body.v13 .ref-btn, body.v13 #install-banner, body.v13 .feedback-panel { animation:none !important; }
+@media (max-width:340px) { body.v13 #install-banner { flex-wrap:wrap; } }
+@media (min-width:700px) { body.v13 .home-deck-grid { grid-template-columns:1fr 1fr; } }
+body.v13 .choice-btn.rev-good { opacity:1 !important; color:var(--white) !important; }
+body.v13 .btn-back, body.v13 .header-back { white-space:nowrap; }
+
+/* v13.1: diagrams redrawn as ink line on the page */
+body.v13 .concept-diagram { background:var(--card) !important; border:1.5px solid var(--ink); border-radius:2px 2px 10px 2px; padding:0.6rem 0.5rem 0.5rem; }
+body.v13 .concept-tile .concept-diagram { border:none; padding:0; }
+body.v13 .cd-label-h { text-transform:uppercase; font-weight:700; }
+body.v13 .cd-caption { font-family:var(--font-b); font-size:0.82rem; text-transform:none; color:var(--muted); text-align:left; margin-top:0.5rem; }
+
+/* v14: about, review notes, readiness */
+body.v13 .note-btn { flex:0 0 auto; min-height:44px; padding:0 0.7rem; font-family:var(--font-h); font-size:0.85rem; font-weight:700; text-transform:uppercase; color:#151515; background:var(--post); border:1.5px solid var(--ink); border-radius:2px; cursor:pointer; }
+body.v13 .note-btn.has-note { background:var(--ok-ink); color:var(--bg); }
+body.v13 .note-btn:active { transform:translate(1px,2px); }
+#note-sheet { display:none; position:fixed; left:0; right:0; bottom:0; top:0; z-index:400; background:rgba(0,0,0,0.45); align-items:flex-end; }
+#note-sheet.open { display:flex; }
+body.v13 .ns-inner { width:100%; max-width:640px; margin:0 auto; background:var(--card); border-top:1.5px solid var(--ink); padding:1rem 1.1rem calc(1.1rem + env(safe-area-inset-bottom)); max-height:92%; overflow-y:auto; }
+body.v13 #toast { z-index:500; }
+body.v13:has(#note-sheet.open) #toast { bottom:auto; top:0.8rem; }
+@media (max-width:359px){ body.v13 #scenario-screen .progress-track { display:none; } }
+body.v13 .rv-warn { font-size:0.9rem; line-height:1.4; color:#151515; background:var(--post); border:1.5px solid var(--ink); border-radius:2px; padding:0.5rem 0.6rem; margin-bottom:0.6rem; }
+body.v13 .ns-title { font-family:var(--font-h); font-size:1.25rem; font-weight:700; text-transform:uppercase; color:var(--white); margin-bottom:0.6rem; }
+body.v13 .ns-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.6rem; }
+body.v13 .ns-tag { min-height:40px; padding:0.3rem 0.6rem; font-family:var(--font-b); font-size:0.85rem; color:var(--white); background:transparent; border:1.5px solid var(--ink); border-radius:2px; cursor:pointer; }
+body.v13 .ns-tag.on { background:var(--post); color:#151515; }
+body.v13 .rv-text { width:100%; box-sizing:border-box; font-family:var(--font-b); font-size:1rem; line-height:1.45; color:var(--white); background:var(--bg); border:1.5px solid var(--ink); border-radius:2px; padding:0.6rem; margin-top:0.4rem; }
+body.v13 .rv-item { font-size:0.9rem; line-height:1.45; color:var(--cream); padding:0.45rem 0; border-top:1px dashed var(--border); overflow-wrap:anywhere; }
+body.v13 .rv-item b { font-family:var(--font-h); color:var(--white); }
+body.v13 .ready-row { display:flex; justify-content:space-between; gap:0.8rem; padding:0.35rem 0; border-bottom:1px dashed var(--border); font-size:0.92rem; color:var(--cream); }
+body.v13 .ready-row b { font-family:var(--font-h); font-size:1.05rem; color:var(--white); white-space:nowrap; }
+body.v13 #about-screen { background-color:var(--bg); padding:1.5rem 1.5rem calc(5.5rem + env(safe-area-inset-bottom)); }
+body.v13 #about-screen .guide-block-text b { color:var(--white); }
+body.v13 .guide-block-text { font-size:0.95rem; opacity:1; }
 </style>
 </head>
-<body>
+<body class="v13 light">
 
 <!-- ═══ HOME SCREEN ═══ -->
 <div id="home-screen" class="screen active">
@@ -1037,6 +1352,7 @@ body.light .ib-btn { color:#ffffff; }
       <span class="line2">Agent</span>
     </h1>
     <div class="home-sub">Training System · Foundation Series</div>
+    <div class="title-block"><div><small>Project</small><b>Field Training</b></div><div><small>State</small><b>Ohio</b></div><div><small>Sheets</small><b>4 decks</b></div><div><small>Rev</small><b id="tb-rev">v14.1 · Dec 2</b></div></div>
 
     <div id="install-banner">
       <svg class="ib-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1084,6 +1400,17 @@ body.light .ib-btn { color:#ffffff; }
         </div>
         <div class="deck-stat" id="stat-deck3">Not started</div>
       </div>
+      <div class="deck-card deck4-card" onclick="startDeck('deck4')">
+        <div class="deck-num">Deck 04</div>
+        <div class="deck-name">Easement &amp; Land</div>
+        <div class="deck-tagline">What the document grants, what construction does to a farm, and how an Ohio taking works, step by step.</div>
+        <div class="deck-pills">
+          <span class="deck-pill">Document</span>
+          <span class="deck-pill">Land</span>
+          <span class="deck-pill">Process</span>
+        </div>
+        <div class="deck-stat" id="stat-deck4">Not started</div>
+      </div>
     </div>
 
     <div class="practice-bar" onclick="navTo('concepts')">
@@ -1112,7 +1439,14 @@ body.light .ib-btn { color:#ffffff; }
         </svg>
         <div class="ref-btn-text">
           <div class="ref-btn-name">Field Glossary</div>
-          <div class="ref-btn-desc">20 key terms including Ohio-specific instruments</div>
+          <div class="ref-btn-desc">30 key terms including Ohio-specific instruments</div>
+        </div>
+      </div>
+      <div class="ref-btn" onclick="navTo('about')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+        <div class="ref-btn-text">
+          <div class="ref-btn-name">About &amp; Sources</div>
+          <div class="ref-btn-desc">Where the law comes from, and review notes for working agents</div>
         </div>
       </div>
       <div class="ref-btn" onclick="navTo('help')">
@@ -1127,7 +1461,7 @@ body.light .ib-btn { color:#ffffff; }
     </div>
 
     <div class="home-privacy">Scores stay on this device only. Nothing is transmitted or shared.</div>
-    <button class="version-badge" id="version-badge" onclick="toastVersion()">v12.0 · Dec 1</button><button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+    <button class="version-badge" id="version-badge" onclick="toastVersion()">v14.1 · Dec 2</button><button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
       <span id="theme-label">Light Mode</span>
     </button>
@@ -1143,6 +1477,7 @@ body.light .ib-btn { color:#ffffff; }
       <div class="progress-fill" id="progress-fill" style="width:10%"></div>
     </div>
     <div class="progress-label" id="progress-label">1 / 10</div>
+    <button class="note-btn" id="note-btn" onclick="openNote()">Note</button>
   </div>
   <div class="scenario-body" id="scenario-body"></div>
 </div>
@@ -1245,6 +1580,15 @@ body.light .ib-btn { color:#ffffff; }
     <div class="term-card"><div class="term-name">Transfer-on-Death (TOD) Affidavit</div><div class="term-def">Ohio allows property owners to record a TOD affidavit (ORC 5302.22) designating a beneficiary who automatically receives the property on death, without probate. The owner retains full control during their lifetime and can revoke or change it. In ROW work: if you find a recorded TOD affidavit, note it. The owner can still sign your easement, but the beneficiary designation may affect future title if the owner dies during or after the project. Flag it to your title attorney.</div></div>
     <div class="term-card"><div class="term-name">Ohio Auditor / Three-Office System</div><div class="term-def">Ohio property records are split across three county offices. The Recorder holds deeds, mortgages, and liens. This is the legal record of title. The Auditor holds ownership data, assessed values, parcel maps, and sales history, often the fastest starting point online. The Treasurer holds tax billing and delinquency records. For ROW work: start with the Auditor for parcel identification and ownership leads, then verify and run title through the Recorder. Most county Auditors offer free online parcel search. Recorder access varies by county: some post document images online, some charge, and older records may exist only at the courthouse.</div></div>
 
+    <div class="gloss-section-title">Easement, Land &amp; Process</div>
+    <div class="term-card"><div class="term-name">Temporary Workspace</div><div class="term-def">Extra width beside the permanent easement that the company uses only during construction and restoration. It is paid for separately and goes back to the owner when the work is finished. Know both widths on every parcel.</div></div>
+    <div class="term-card"><div class="term-name">Depth of Cover</div><div class="term-def">The distance from the ground surface to the top of the pipe. Ohio State Extension cites a legal minimum of 24 inches in Ohio and recommends 48 to 60 inches on farmland.</div></div>
+    <div class="term-card"><div class="term-name">Appurtenances</div><div class="term-def">The equipment that goes with a pipeline: markers, test stations, valves, meter sites. Most parcels get only markers. Check the alignment sheets before telling an owner that nothing will be above ground.</div></div>
+    <div class="term-card"><div class="term-name">Rod</div><div class="term-def">A survey measure of 16.5 feet. Pipeline easements are often priced by the rod. A crossing of 1,320 feet is 80 rods.</div></div>
+    <div class="term-card"><div class="term-name">Drain Tile</div><div class="term-def">Buried drainage lines that make much of Ohio's cropland farmable. A trench cuts every line it crosses. Ask about tile at the first meeting and get what you learn into the construction line list.</div></div>
+    <div class="term-card"><div class="term-name">Double Ditching</div><div class="term-def">Stripping the topsoil and stockpiling it apart from the subsoil, then putting it back on top last. Mixed soil cannot be unmixed, so a mixing complaint during construction is urgent.</div></div>
+    <div class="term-card"><div class="term-name">Notice of Intent</div><div class="term-def">In an Ohio appropriation, the written notice the company must deliver to the owner, in person or by certified mail, at least 30 days before it files in court (ORC 163.04).</div></div>
+    <div class="term-card"><div class="term-name">Good Faith Offer</div><div class="term-def">The written offer, with the appraisal, that an Ohio company must give the owner at least 30 days before filing a taking. The owner gets at least 10 days to respond. Under $10,000 a summary appraisal is allowed (ORC 163.04, 163.041).</div></div>
     <div style="height:1rem"></div>
   </div>
 </div>
@@ -1270,10 +1614,10 @@ body.light .ib-btn { color:#ffffff; }
     <div class="guide-section">
       <div class="guide-section-title">How This Works</div>
       <div class="guide-block"><div class="guide-block-title">What this app is</div><div class="guide-block-text">A scenario-based training system for someone preparing to become a Right-of-Way Agent in the oil and gas pipeline industry, built with Ohio-specific law and practice. It teaches through decisions, not lectures: every scenario puts you in a real situation and asks what you would do.</div></div>
-      <div class="guide-block"><div class="guide-block-title">The three decks</div><div class="guide-block-text">Deck 01 (Into the Field) covers the role itself: duties, conduct, and judgment. Deck 02 (Title &amp; Legal) covers titles, deeds, liens, easements, and Ohio property law. Deck 03 (Advanced Field) covers permits, regulatory dependencies, damage settlement, and complex situations. Do them in order the first time.</div></div>
+      <div class="guide-block"><div class="guide-block-title">The four decks</div><div class="guide-block-text">Deck 01 (Into the Field) covers the role itself: duties, conduct, and judgment. Deck 02 (Title &amp; Legal) covers titles, deeds, liens, easements, and Ohio property law. Deck 03 (Advanced Field) covers permits, regulatory dependencies, damage settlement, and complex situations. Deck 04 (Easement &amp; Land) covers what the easement's own clauses mean, farmland construction, oil and gas leases, and the Ohio taking process. Do them in order the first time.</div></div>
       <div class="guide-block"><div class="guide-block-title">How scoring works</div><div class="guide-block-text">Each deck tracks three skill axes starting at 50. Good choices raise them; poor choices lower them. Each run draws 10 random scenarios from that deck's pool, so runs differ. Your best score and run count are saved on this device and shown on each deck card.</div></div>
       <div class="guide-block"><div class="guide-block-title">Wrong answers are the point</div><div class="guide-block-text">The feedback on a wrong answer teaches more than the feedback on a right one. Read both. When you miss a scenario, the correct choice is highlighted so you can see the reasoning gap.</div></div>
-      <div class="guide-block"><div class="guide-block-title">Reference tabs</div><div class="guide-block-text">The Role Guide is a plain-English breakdown of what the job actually is: read it before your first run of Deck 01. The Field Glossary defines 20 terms, including four Ohio-specific instruments (dower rights, survivorship deeds, TOD affidavits, and the three-office records system) that come up constantly in Ohio ROW work.</div></div>
+      <div class="guide-block"><div class="guide-block-title">Reference tabs</div><div class="guide-block-text">The Role Guide is a plain-English breakdown of what the job actually is: read it before your first run of Deck 01. The Field Glossary defines 28 terms, including four Ohio-specific instruments (dower rights, survivorship deeds, TOD affidavits, and the three-office records system) that come up constantly in Ohio ROW work.</div></div>
     </div>
 
     <div class="guide-section">
@@ -1287,9 +1631,9 @@ body.light .ib-btn { color:#ffffff; }
     <div class="guide-section">
       <div class="guide-section-title">Common Questions</div>
       <div class="guide-block"><div class="guide-block-title">Do my scores go anywhere?</div><div class="guide-block-text">No. Everything stays on this device in local browser storage. Nothing is transmitted, tracked, or shared. Clearing your browser data resets your progress.</div></div>
-      <div class="guide-block"><div class="guide-block-title">Why do the same scenarios repeat?</div><div class="guide-block-text">Each deck draws 10 of its scenarios per run (Deck 01 has 23, Deck 02 has 23, Deck 03 has 13). Repeats become more common after several runs. When a repeat appears, use it: try to articulate the rule before tapping.</div></div>
-      <div class="guide-block"><div class="guide-block-title">Is this legal advice?</div><div class="guide-block-text">No. This is a training aid built for interview preparation and foundational learning. Ohio code sections were last checked against the published Revised Code on Dec 1, 2026. Real ROW work follows your employer's procedures, your project attorneys, and current law. When this app and your future employer's training disagree, the employer wins.</div></div>
-      <div class="guide-block"><div class="guide-block-title">What should I know for an interview?</div><div class="guide-block-text">The patterns matter more than the details: verify before you act, escalate legal questions to attorneys, document everything, never let schedule pressure override property rights, and treat every landowner honestly. If you can explain WHY each of those rules exists, you are ahead of most entry-level candidates.</div></div>
+      <div class="guide-block"><div class="guide-block-title">Why do the same scenarios repeat?</div><div class="guide-block-text">Each deck draws 10 of its scenarios per run (Deck 01 has 23, Deck 02 has 23, Deck 03 has 13, Deck 04 has 12). Repeats become more common after several runs. When a repeat appears, use it: try to articulate the rule before tapping.</div></div>
+      <div class="guide-block"><div class="guide-block-title">Is this legal advice?</div><div class="guide-block-text">No. This is a training aid for anyone learning what right-of-way work is: people weighing the job, preparing for an interview, or starting their first project. Ohio code sections were last checked against the published Revised Code on Dec 1, 2026. Farmland construction guidance in Deck 04 comes from Ohio State University Extension fact sheets ANR-29, ANR-31 and ANR-33. Real ROW work follows your employer's procedures, your project attorneys, and current law. When this app and your future employer's training disagree, the employer wins.</div></div>
+      <div class="guide-block"><div class="guide-block-title">What matters most on day one, or in an interview?</div><div class="guide-block-text">The patterns matter more than the details: verify before you act, escalate legal questions to attorneys, document everything, never let schedule pressure override property rights, and treat every landowner honestly. If you can explain WHY each of those rules exists, you are ahead of most entry-level candidates.</div></div>
     </div>
     <div style="height:0.5rem"></div>
   </div>
@@ -1308,12 +1652,91 @@ body.light .ib-btn { color:#ffffff; }
   </div>
 </div>
 
+<!-- ═══ ABOUT SCREEN ═══ -->
+<div id="about-screen" class="screen">
+  <div class="ref-inner">
+    <div class="ref-header">
+      <button class="btn-back" onclick="navTo('home')">← Back</button>
+      <div class="ref-title">About &amp; Sources</div>
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-section-title">Review notes, for a working agent</div>
+      <div class="guide-block">
+        <div class="guide-block-text" style="margin-bottom:0.7rem">Turn this on and a Note button appears at the top of every card. Tap it on any card that is wrong, unclear, or not how the work is really done, and say why in a line. The fastest way through is Study Mode, which shows every card in order with the answer marked. Notes stay on this device until you send them. The tour you just saw is what a new user gets first; if it steered you wrong, say so in Overall thoughts.</div>
+        <div class="rv-warn" id="rv-warn" style="display:none">This browser is not saving. Send your notes before you close this tab.</div>
+        <div class="prac-row"><button class="prac-btn pb-flag" id="rv-toggle" onclick="toggleReview()">Turn on review notes</button></div>
+        <div class="prac-row" style="margin-top:0.6rem"><button class="prac-btn pb-blue" onclick="tourThen='about';startTour()">Replay the tour</button></div>
+        <div class="prac-row" id="rv-study" style="margin-top:0.6rem">
+          <button class="prac-btn pb-blue" onclick="startStudy('intro')">Study Deck 01</button>
+          <button class="prac-btn pb-gold" onclick="startStudy('adv')">Study Deck 02</button>
+          <button class="prac-btn pb-teal" onclick="startStudy('deck3')">Study Deck 03</button>
+          <button class="prac-btn pb-flag" onclick="startStudy('deck4')">Study Deck 04</button>
+        </div>
+      </div>
+      <div class="guide-block">
+        <div class="guide-block-title">Overall thoughts</div>
+        <textarea id="rv-overall" class="rv-text" rows="4" placeholder="What is missing? What would get a new agent in trouble? Would you hand this to a trainee?" oninput="saveOverall(this.value)"></textarea>
+      </div>
+      <div class="guide-block">
+        <div class="guide-block-title" id="rv-count">No card notes yet</div>
+        <div id="rv-list"></div>
+        <div class="prac-row" style="margin-top:0.7rem">
+          <button class="prac-btn pb-flag" onclick="sendNotes('share')">Send notes</button>
+          <button class="prac-btn pb-blue" onclick="sendNotes('copy')">Copy notes</button>
+          <button class="prac-btn pb-gold" onclick="sendNotes('email')">Email notes</button>
+        </div>
+        <div class="guide-block-text" style="margin-top:0.6rem">Send opens your phone's share sheet so you can text or email the notes to whoever gave you this link. Nothing is sent anywhere on its own.</div>
+      </div>
+    </div>
+    <div class="guide-section">
+      <div class="guide-section-title">What this is</div>
+      <div class="guide-block"><div class="guide-block-text">A free trainer for people who want to know what a right-of-way agent does on a pipeline project in Ohio, and whether they could do it. You make the calls an agent makes, see what a careful agent would do, and read the rule behind it. <span id="about-counts"></span></div></div>
+      <div class="guide-block"><div class="guide-block-title">How it was made</div><div class="guide-block-text">The scenarios were written with AI assistance and checked against the sources below. As of this version, no working right-of-way agent has reviewed them. If you do this work, the review notes on this screen are for you.</div></div>
+      <div class="guide-block"><div class="guide-block-title">What it is not</div><div class="guide-block-text">It is not legal advice and it does not replace an employer's training, a project attorney, or current law. It is not affiliated with any pipeline company, the International Right of Way Association, or Ohio State University. Built by Mot Buchanan.</div></div>
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-section-title">Where the law and practice come from</div>
+      <div class="guide-block"><div class="guide-block-text">
+        <b>Ohio Revised Code</b>, last checked Dec 1, 2026:<br>
+        2103.02 dower · 5302.17 survivorship deeds · 5302.20 divorce and survivorship · 5302.22 transfer on death · 2113.61 certificate of transfer · 2933.52 recording a conversation · 1723.01 pipeline appropriation · 163.03 entry for surveys · 163.04 notice of intent and good faith offer · 163.041 form of notice · 163.051 mediation · 163.09 hearing and jury · 163.21 costs and fees<br><br>
+        <b>Ohio Constitution</b>, Article I, Section 19: compensation assessed by a jury.<br><br>
+        <b>Ohio State University Extension</b> fact sheets ANR-29 (a landowner's guide to the Ohio Department of Agriculture's model Pipeline Standard and Construction Specifications, which the cards call Ohio's model pipeline construction standard), ANR-31 (easement checklist) and ANR-33 (negotiating pipeline easements).<br><br>
+        <b>Federal</b>: Natural Gas Act certificates for interstate lines; Clean Water Act Section 404.<br><br>
+        Laws change. Dower in particular has been the subject of repeal bills. Check anything you rely on against the current code.
+      </div></div>
+    </div>
+
+    <div style="height:0.5rem"></div>
+  </div>
+</div>
+
+<!-- note sheet -->
+<div id="note-sheet" role="dialog" aria-modal="true" aria-label="Note on this card">
+  <div class="ns-inner">
+    <div class="ns-title" id="ns-title" tabindex="-1">Note on this card</div>
+    <div class="ns-tags" id="ns-tags"></div>
+    <textarea id="ns-text" class="rv-text" rows="3" placeholder="What is wrong, or what would you say instead?" onfocus="nsReveal()"></textarea>
+    <div class="prac-row" id="ns-btns" style="margin-top:0.6rem">
+      <button class="prac-btn pb-flag" onclick="saveNote()">Save note</button>
+      <button class="prac-btn pb-blue" onclick="closeNote()">Cancel</button>
+      <button class="prac-btn pb-gold" id="ns-remove" onclick="removeNote()">Remove</button>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ PRACTICE SCREEN ═══ -->
 <div id="practice-screen" class="screen">
   <div class="ref-inner">
     <div class="ref-header">
       <button class="btn-back" onclick="navTo('home')">← Back</button>
       <div class="ref-title">Practice Modes</div>
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-section-title">Where you stand</div>
+      <div class="guide-block" id="prac-ready"></div>
     </div>
 
     <div class="guide-section">
@@ -1325,18 +1748,19 @@ body.light .ib-btn { color:#ffffff; }
 
     <div class="guide-section">
       <div class="guide-section-title">Study Mode</div>
-      <div class="guide-block"><div class="guide-block-text" style="margin-bottom:0.6rem">Browse every card in a deck in order, no scoring. Tap an answer to see the correct choice and the rule. Ideal for pre-interview cramming.</div>
+      <div class="guide-block"><div class="guide-block-text" style="margin-bottom:0.6rem">Browse every card in a deck in order, no scoring. Tap an answer to see the correct choice and the rule. Good for a fast review before an interview or a first day in the field.</div>
         <div class="prac-row">
           <button class="prac-btn pb-blue" onclick="startStudy('intro')">Deck 01 · 23 cards</button>
           <button class="prac-btn pb-gold" onclick="startStudy('adv')">Deck 02 · 23 cards</button>
           <button class="prac-btn pb-teal" onclick="startStudy('deck3')">Deck 03 · 13 cards</button>
+          <button class="prac-btn pb-flag" onclick="startStudy('deck4')">Deck 04 · 12 cards</button>
         </div>
       </div>
     </div>
 
     <div class="guide-section">
       <div class="guide-section-title">Glossary Flashcards</div>
-      <div class="guide-block"><div class="guide-block-text" style="margin-bottom:0.6rem">All 20 glossary terms as flip cards, shuffled. Tap to flip between term and definition.</div>
+      <div class="guide-block"><div class="guide-block-text" style="margin-bottom:0.6rem">All 30 glossary terms as flip cards, shuffled. Tap to flip between term and definition.</div>
         <div class="prac-row">
           <button class="prac-btn pb-gold" onclick="startFlash()">Start Flashcards</button>
         </div>
@@ -1395,6 +1819,10 @@ body.light .ib-btn { color:#ffffff; }
   <button class="nav-btn" id="nav-d3" onclick="startDeck('deck3')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
     Deck 03
+  </button>
+  <button class="nav-btn" id="nav-d4" onclick="startDeck('deck4')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+    Deck 04
   </button>
   <button class="nav-btn" id="nav-guide" onclick="navTo('guide')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -2423,298 +2851,356 @@ const DECK3_SCENARIOS = [
 // Hand-built inline SVG in the app palette. Keyed by scenario id.
 // Colors resolve from a small palette that flips with theme.
 // ═══════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════
+// DECK 04: EASEMENT & LAND
+// axes: [document, land, process]
+// Sources: Ohio State University Extension fact sheets ANR-29, ANR-31, ANR-33; ORC 163.03, 163.04, 163.041, 163.051, 163.09, 163.21, 1723.01
+// ═══════════════════════════════════════════════════════════
+const DECK4_SCENARIOS = [
+
+  {
+    id:"k1", type:"docs", typeLabel:"The Easement", typeClass:"type-docs",
+    situation:"A landowner studies the exhibit map and asks: 'How wide is this thing, and when do I get the rest of my field back?'",
+    context:"Your form grants a 50-foot permanent easement and a 25-foot temporary workspace alongside it. Both are drawn on the exhibit.",
+    concept:"<strong>Width and Temporary Workspace:</strong> An easement states its width as a number. Ohio State's guidance to landowners says pipeline easements commonly run 50 to 100 feet or more, and that the temporary construction strip goes back to the owner when construction ends. Vague width language ('as is necessary') is exactly what a careful landowner refuses to sign.",
+    question:"How do you answer?",
+    choices:[
+      {text:"Tell him it is about as wide as a two-lane road and construction usually takes a season.",good:false,scores:[-15,-5,0]},
+      {text:"Show him both strips on the exhibit: 50 feet stays under easement for good, and the 25-foot workspace is released when construction and restoration are finished. Point to the paragraph that says so.",good:true,scores:[25,10,5]},
+      {text:"Tell him the company takes whatever width construction turns out to need.",good:false,scores:[-25,-5,-10]},
+      {text:"Tell him all 75 feet is his again once the pipe is in the ground.",good:false,scores:[-25,-10,0]}
+    ],
+    goodFeedback:"Right. Width is the first number a landowner wants and the easiest one to get wrong from memory. You answered from the document, on the map, and you separated what is permanent from what is temporary. He can check every word you said against what he signs.",
+    badFeedback:"A guess about width becomes a promise the moment he repeats it to his attorney. The permanent strip never comes back while the line is in service, and this form does not give the company 'whatever it needs'. Answer from the exhibit and the paragraph, not from memory.",
+    lesson:"Know the two widths on every parcel: the permanent easement and the temporary workspace. Show them on the exhibit and point to the words."
+  },
+
+  {
+    id:"k2", type:"docs", typeLabel:"The Easement", typeClass:"type-docs",
+    situation:"A grain farmer reads the form and stops at one line: the pipe will have a minimum of 36 inches of cover. He says he is planning new drain tile and wants it deeper.",
+    context:"The field is row crop ground with existing tile. The form's 36 inches is the company's standard number.",
+    concept:"<strong>Depth of Cover:</strong> Depth is measured from the surface to the top of the pipe. Ohio State Extension tells landowners that Ohio's legal minimum is 24 inches and that 48 to 60 inches is recommended on farmland. Ohio's model pipeline construction standard recommends 60 inches where drain tile is present or needed, 48 inches on well-drained cropland, and 36 inches on pasture and non-farm land.",
+    question:"What do you tell him?",
+    choices:[
+      {text:"Tell him 36 inches is plenty and every farm on the line is getting the same.",good:false,scores:[-10,-20,0]},
+      {text:"Promise him five feet of cover so he will sign today.",good:false,scores:[-25,-5,-10]},
+      {text:"Tell him it is a fair question on tiled ground, that the form says 36 inches, and that you will take a written request for deeper cover on his parcel to the project team and bring back an answer.",good:true,scores:[20,25,5]},
+      {text:"Tell him depth is set by law and is not something anyone negotiates.",good:false,scores:[-20,-15,0]}
+    ],
+    goodFeedback:"Correct. He is asking for what the state's own model standard recommends on tiled cropland, so brushing it off would be wrong on the facts. You told him what the document says, you did not invent a number, and you carried a specific request to the people who can approve it.",
+    badFeedback:"The law sets a floor, not the depth, and depth is one of the most commonly negotiated terms on farmland. A promise of five feet that engineering never approved is a commitment you cannot keep. 'Everyone gets the same' ignores that his field has tile and the next one may not.",
+    lesson:"Depth of cover is a negotiated term on farmland. Know what your form says, know the tile situation, and route requests for deeper cover instead of guessing."
+  },
+
+  {
+    id:"k3", type:"docs", typeLabel:"The Easement", typeClass:"type-docs",
+    situation:"A landowner is ready to sign. As he picks up the pen he says: 'It's just the one pipe, so I can live with that.' Your form grants the right to install 'one or more pipelines' in the easement.",
+    context:"The current project is a single line. Nothing in the file says a second line is planned.",
+    concept:"<strong>Number of Lines:</strong> Many forms allow more than one pipeline in the same strip. Ohio State's checklist for landowners lists the number of lines, the pipe size, the pressure and the product carried as terms to pin down, and suggests added payment if more lines are allowed.",
+    question:"What do you do?",
+    choices:[
+      {text:"Stop him, show him the 'one or more pipelines' language, explain that this project is one line but the words allow more, and offer to take a one-line limit to legal if he wants it.",good:true,scores:[25,5,15]},
+      {text:"Tell him the company would never add a second line.",good:false,scores:[-25,0,-10]},
+      {text:"Say nothing. He did not ask a question and the project is one pipe.",good:false,scores:[-25,0,-10]},
+      {text:"Cross out 'or more' on the form and have him initial it.",good:false,scores:[-20,0,-20]}
+    ],
+    goodFeedback:"That is the job. He was about to sign on a wrong belief about what the paper says, and you knew it. Correcting him costs you a few days. Letting him sign costs the company a landowner who finds out later, and it puts your name on a misunderstanding you could have cleared up.",
+    badFeedback:"Staying quiet while he signs on a mistaken belief is a misrepresentation by silence. Telling him what the company would 'never' do is a promise outside the document. Editing the form by hand is not your authority, even when the change is the right one.",
+    lesson:"If a landowner states a wrong belief about what the easement allows, correct it before he signs. Changes to the form go through legal."
+  },
+
+  {
+    id:"k4", type:"docs", typeLabel:"The Easement", typeClass:"type-docs",
+    situation:"A landowner asks: 'Is everything underground? I don't want anything sticking up in my hay field.' Your form grants the pipeline 'and appurtenances'.",
+    context:"You have not looked at the alignment sheets for his parcel.",
+    concept:"<strong>Appurtenances:</strong> The word covers the equipment that goes with a pipeline: markers, test stations, valves, meter sites, and on some projects pump or compressor stations. Most parcels get only markers at fence lines and road crossings. Some get a valve site. Landowners can ask to prohibit or locate above-ground equipment, or to be paid more for it.",
+    question:"How do you answer?",
+    choices:[
+      {text:"Tell him yes, it is all buried.",good:false,scores:[-25,-10,0]},
+      {text:"Tell him the pipe is buried, that markers go at fence lines and crossings, and that you will check the alignment sheets for anything else planned on his parcel and tell him before he signs.",good:true,scores:[25,10,5]},
+      {text:"Tell him 'appurtenances' is standard legal wording and nothing to worry about.",good:false,scores:[-20,-5,0]},
+      {text:"Tell him you do not know what the word means and he should ask his attorney.",good:false,scores:[-10,0,-5]}
+    ],
+    goodFeedback:"Right answer in the right order: what you know, what is usual, and what you will go find out. If a valve site is planned in his hay field he needs to hear it from you now, not from a survey stake.",
+    badFeedback:"'All buried' is false on almost every parcel, since markers alone stand above ground. Calling a word 'standard' does not tell him what it permits. And the agent presenting the document is expected to know what its nouns mean.",
+    lesson:"Know what 'appurtenances' covers and check the alignment sheets for above-ground equipment before you answer for a specific parcel."
+  },
+
+  {
+    id:"k5", type:"docs", typeLabel:"The Easement", typeClass:"type-docs",
+    situation:"A landowner in her seventies asks: 'What happens to this when you're done with the pipe? Do my grandkids get the strip back?'",
+    context:"Your form is a perpetual easement. Its abandonment paragraph lets the company leave the pipe in place.",
+    concept:"<strong>Term and Abandonment:</strong> Most pipeline easements last for as long as the company uses them. What ends the easement, what counts as abandonment, and whether the pipe is removed or left in the ground are all set by the document. Ohio State's checklist tells landowners to look for a definition of abandonment and for the company's duty to remove equipment and restore the surface.",
+    question:"What do you say?",
+    choices:[
+      {text:"Tell her the company digs the pipe up and the land is hers again, free and clear.",good:false,scores:[-25,-5,0]},
+      {text:"Tell her that is a question for the lawyers and move on to the payment.",good:false,scores:[-15,0,-5]},
+      {text:"Tell her pipelines last forever so the question will never come up.",good:false,scores:[-20,0,0]},
+      {text:"Read the abandonment paragraph with her: the easement has no end date, and if the line is retired this form lets the company leave the pipe in place. If she wants removal or a release written in, take that request to legal.",good:true,scores:[25,5,10]}
+    ],
+    goodFeedback:"She asked about the one part of the deal that outlives everyone in the room, and you answered from the paragraph that controls it. If the answer is not what she hoped, she now has the chance to ask for different words before she signs.",
+    badFeedback:"Promising removal contradicts the form in your hand. No pipeline lasts forever, and lines do get retired. Sending her to 'the lawyers' on a question the document answers in plain words makes you look like you have not read it.",
+    lesson:"Know how your easement ends: its term, what counts as abandonment, and whether the pipe comes out. Read that paragraph with the landowner."
+  },
+
+  {
+    id:"k6", type:"title", typeLabel:"Title Research", typeClass:"type-title",
+    situation:"Your title run on a parcel turns up a recorded memorandum of an oil and gas lease from 2013. The lessee is a production company that has nothing to do with your project.",
+    context:"The surface owner is friendly and says the lease 'is just about the gas'.",
+    concept:"<strong>Oil and Gas Leases:</strong> A lease can carry pipeline rights of its own. Ohio State Extension warns landowners that a lease may let the lessee lay gathering lines anywhere on the property, and may bar the owner from granting a pipeline easement to another company. The recorded memorandum usually does not show those terms. The full lease does.",
+    question:"What do you do?",
+    choices:[
+      {text:"Proceed. A lease covers the minerals, and your easement is on the surface.",good:false,scores:[-10,0,-20]},
+      {text:"Ask the owner whether the lease lets him sign with you, and take his answer.",good:false,scores:[-10,0,-15]},
+      {text:"Flag the lease to your title attorney, ask the owner for his copy of the full lease, and hold your offer until legal has read the pipeline and surface-use terms.",good:true,scores:[15,0,25]},
+      {text:"Call the production company and ask whether they object.",good:false,scores:[-5,0,-15]}
+    ],
+    goodFeedback:"Correct. The lease may give someone else rights in the same ground, or take away this owner's right to deal with you at all. Neither shows on the memorandum. Legal reads the lease first, then you negotiate.",
+    badFeedback:"'Just about the gas' is how most owners remember a lease they signed years ago. The owner's memory is not the document, and contacting the lessee is a legal step that is not yours to take.",
+    lesson:"A recorded oil and gas lease is a flag on any pipeline parcel. Get the full lease to legal before you make an offer."
+  },
+
+  {
+    id:"k7", type:"field", typeLabel:"Farmland", typeClass:"type-field",
+    situation:"You are finishing a first meeting on 160 acres of corn and beans. The farmer mentions his father pattern-tiled the whole farm in the 1970s. There is nothing about drain tile in your parcel file.",
+    context:"Construction is five months out. The crew works from a line list built from your files.",
+    concept:"<strong>Drain Tile:</strong> Buried tile is what makes much of Ohio's cropland farmable, and a trench cuts every line it crosses. Ohio's model pipeline construction standard calls for the company to locate and stake tile before trenching, repair each cut line with material of the same or better quality, support it across the trench, finish repairs within 30 days of installing the pipe, and make the repairs before topsoil goes back.",
+    question:"What do you do with what he just told you?",
+    choices:[
+      {text:"Ask for any tile maps he has, note which fields are tiled and which way the mains run, and get it into the parcel file and the construction line list as a special condition.",good:true,scores:[10,25,15]},
+      {text:"Tell him the company will put in a whole new tile system when it is done.",good:false,scores:[-20,-10,-10]},
+      {text:"Nothing yet. The crew repairs whatever tile it hits.",good:false,scores:[0,-25,-10]},
+      {text:"Tell him tile damage is covered by the crop damage payment.",good:false,scores:[-15,-20,0]}
+    ],
+    goodFeedback:"This is how tile gets protected: on paper, months ahead. A crew that knows the field is pattern-tiled stakes the lines and plans the repairs. A crew that does not finds out when the trench fills with water, and the farmer finds out two springs later when the field will not dry.",
+    badFeedback:"Crews repair the tile they see. Lines nobody told them about get crushed or backfilled. A new tile system is a promise far outside your authority, and tile repair is its own obligation, separate from payment for a lost crop.",
+    lesson:"Ask every farmer about drain tile at the first meeting and get what you learn into the line list. Tile problems are prevented on paper before construction."
+  },
+
+  {
+    id:"k8", type:"field", typeLabel:"Farmland", typeClass:"type-field",
+    situation:"During construction a farmer calls you from the edge of his field. The crew is trenching, and he says the dark topsoil and the yellow clay are going into the same pile.",
+    context:"His easement includes the company's agricultural provisions, which call for topsoil to be stripped and stockpiled separately.",
+    concept:"<strong>Topsoil:</strong> On cropland, topsoil is stripped first, stockpiled apart from the subsoil, and put back on top last. This is called double ditching. Mixed soil cannot be unmixed, and yields over the trench can suffer for years. Ohio's model standard recommends stripping topsoil across the full right-of-way on agricultural land before any other work.",
+    question:"What do you do?",
+    choices:[
+      {text:"Tell him it all gets graded smooth at the end and will look fine.",good:false,scores:[-5,-25,-5]},
+      {text:"Go to the site, photograph the piles, and call the construction inspector and your supervisor the same day with the easement's topsoil provision in hand. Then call the farmer back with what was done.",good:true,scores:[10,25,15]},
+      {text:"Tell him to keep track of his losses and file a damage claim after harvest.",good:false,scores:[-5,-20,-10]},
+      {text:"Drive out and order the operator to stop trenching.",good:false,scores:[0,-5,-20]}
+    ],
+    goodFeedback:"Right. This is damage that gets worse by the hour and cannot be repaired afterward, so it goes to the inspector today, with photos and the paragraph the company agreed to. You do not direct the crew. You make sure the person who does knows exactly what is happening and what was promised.",
+    badFeedback:"Graded-smooth mixed soil is still mixed soil. Waiting for a damage claim turns a problem you could stop into one the company pays for over several seasons. And giving orders to an equipment operator is not your authority, even when you are right.",
+    lesson:"Topsoil mixing is urgent because it cannot be undone. Document it, get it to the inspector and your supervisor the same day, and follow up with the landowner."
+  },
+
+  {
+    id:"k9", type:"field", typeLabel:"Farmland", typeClass:"type-field",
+    situation:"It is a wet March. The pipe is in and the contractor wants to rip the subsoil, spread topsoil and finish grade this week. The farmer calls and asks you to make them wait until the ground dries.",
+    context:"Working saturated soil with heavy equipment compacts it. The contractor is behind schedule.",
+    concept:"<strong>Wet Soil and Compaction:</strong> Restoring farmland in wet conditions can do more damage than the trench did. Ohio's model standard has the subsoil ripped to at least 16 inches before topsoil returns, and lets a landowner set a period when decompaction and soil replacement may not be done. The example it gives is November 1 to April 1.",
+    question:"How do you handle the call?",
+    choices:[
+      {text:"Tell him the schedule is the schedule and the crew knows its business.",good:false,scores:[0,-25,-5]},
+      {text:"Tell him you will make sure they wait.",good:false,scores:[-15,0,-15]},
+      {text:"Tell him any compaction can be claimed as crop damage later.",good:false,scores:[-5,-20,-5]},
+      {text:"Check what his agreement says about wet-weather work, take his request to construction management and your supervisor today, write it down, and tell him when he will hear back.",good:true,scores:[15,20,15]}
+    ],
+    goodFeedback:"Correct. His request lines up with the state's model standard, so it deserves a real answer from the people who control the schedule. You checked the paper, carried the request the same day, and did not promise an outcome you do not control.",
+    badFeedback:"Compacted subsoil cuts yields for years, and 'file a claim later' means the company pays for damage it chose to cause. But promising him a delay is also wrong: the schedule is not yours to set.",
+    lesson:"Restoration timing matters as much as restoration itself. Carry wet-weather requests to construction management the same day, in writing."
+  },
+
+  {
+    id:"k10", type:"nego", typeLabel:"Compensation", typeClass:"type-nego",
+    situation:"A landowner reads your offer letter and frowns. 'It says so much a rod. What's a rod, and what is all this actually adding up to?'",
+    context:"The line crosses 1,320 feet of his farm. The offer letter prices the permanent easement by the rod and lists the temporary workspace and crop damages as separate lines.",
+    concept:"<strong>How an Offer Is Built:</strong> Pipeline easements are usually priced by length. A rod is 16.5 feet, a survey measure the industry still uses. The temporary workspace is paid separately, and so are damages to crops, timber and fences. A landowner should be able to see each piece and check the arithmetic.",
+    question:"How do you answer?",
+    choices:[
+      {text:"Work it on paper with him: a rod is 16.5 feet, so 1,320 feet is 80 rods. Then go line by line through the permanent easement, the temporary workspace and the crop damages, and leave the sheet with him.",good:true,scores:[20,5,20]},
+      {text:"Tell him a rod is an old survey measure and the total at the bottom is what counts.",good:false,scores:[-15,0,-10]},
+      {text:"Tell him how the number is built is internal to the company.",good:false,scores:[-20,0,-15]},
+      {text:"Round it up a little on the spot so the math stops mattering.",good:false,scores:[-10,0,-25]}
+    ],
+    goodFeedback:"Right. An offer he can check is an offer he can trust. You gave him the unit, the arithmetic and the three separate pieces, in writing, so his attorney or his neighbor can verify it without you in the room.",
+    badFeedback:"Hiding the build-up of a number makes a fair offer look like a trick. The total is the sum of parts he is entitled to see. And raising the offer to end a question spends money you were not authorized to spend.",
+    lesson:"Be able to rebuild your offer on paper: length in rods, the permanent easement, the temporary workspace, and each damage item on its own line."
+  },
+
+  {
+    id:"k11", type:"legal", typeLabel:"Ohio Process", typeClass:"type-legal",
+    situation:"A holdout parcel is blocking construction. The project manager emails: 'Tell legal to file on this one Monday.' You open the file. Your offers were made in person and by phone. Nothing was ever sent in writing.",
+    context:"This is an Ohio intrastate line, so ORC Chapter 163 governs. Your company has appropriation authority for this project. Monday is four days away.",
+    concept:"<strong>Before an Ohio Appropriation Is Filed:</strong> Under ORC 163.04 the company must deliver a written notice of intent to acquire, in person or by certified mail, at least 30 days before filing. It must also make a written good faith offer at least 30 days before filing, and give the owner the appraisal (a summary if the value is under $10,000). The owner gets at least 10 days to accept or reject the written offer (ORC 163.041).",
+    question:"What do you do?",
+    choices:[
+      {text:"Forward the email to legal. Filing is their department.",good:false,scores:[0,0,-20]},
+      {text:"Write up your phone offers as a letter, date it last month, and put it in the file.",good:false,scores:[-30,0,-30]},
+      {text:"Tell the project manager and legal today, in writing, that no notice of intent or written offer has gone out on this parcel, and attach your contact log.",good:true,scores:[15,0,25]},
+      {text:"Call the landowner and tell him he is being sued on Monday.",good:false,scores:[-10,0,-25]}
+    ],
+    goodFeedback:"Correct. The filing cannot lawfully happen Monday, and you are the one person who can see that from the file. Saying so now, in writing, saves the company a defective petition. Your contact log is what lets legal start the clock properly.",
+    badFeedback:"Passing the email along lets legal discover the gap after the deadline. Backdating a letter is fabricating a record in a court matter, and it ends careers. Telling the owner he is being sued is a threat, and it is not even accurate.",
+    lesson:"In Ohio, a written notice of intent and a written good faith offer must be delivered at least 30 days before a taking is filed. Your file has to show both."
+  },
+
+  {
+    id:"k12", type:"legal", typeLabel:"Ohio Process", typeClass:"type-legal",
+    situation:"After your third meeting a landowner asks, calmly: 'Walk me through it. What actually happens if I just keep saying no?'",
+    context:"This is an Ohio intrastate line, so ORC Chapter 163 governs. Legal has confirmed the company has appropriation authority. You want an agreement, and so far he has been reasonable.",
+    concept:"<strong>The Ohio Steps, in Order:</strong> Written notice of intent and a written good faith offer. At least 30 days later the company may file a petition in court. The owner can file an answer and contest whether the taking is necessary. The company has to show the taking is necessary, but a pipeline company's evidence starts with a presumption in its favor, and a regulator's approval of the project settles the point. Either side can ask for mediation on value. A jury sets the compensation. If the award ends up more than 125 percent of the written offer, the owner can recover costs and fees, within limits the statute sets (ORC 163.04, 163.051, 163.09, 163.21).",
+    question:"How do you answer him?",
+    choices:[
+      {text:"Tell him it will not come to that and steer back to the offer.",good:false,scores:[-10,0,-15]},
+      {text:"Tell him the company takes the easement in court and he ends up with less.",good:false,scores:[-20,0,-25]},
+      {text:"Tell him you are not allowed to discuss it.",good:false,scores:[-15,0,-15]},
+      {text:"Lay out the steps plainly and in order, including his right to contest it and to have a jury set the price. Tell him it is slow for both sides, that you would rather reach terms, and that an attorney can confirm every step.",good:true,scores:[15,0,25]}
+    ],
+    goodFeedback:"He asked a direct question and got a complete, accurate answer that includes his own rights. That is the difference between informing and threatening: you described the process, his protections in it, and your preference for a deal, and you invited him to check it with counsel.",
+    badFeedback:"Dodging tells him you are hiding something. 'You end up with less' is a threat, and it is not what the law says: a jury decides, and it can award more than the offer. Refusing to discuss a public legal process sends him to someone who will describe it less fairly than you would.",
+    lesson:"When a landowner asks what happens if he refuses, describe the Ohio process accurately and completely, his rights included. Never use it as pressure."
+  }
+
+];
+
 let diagSeq = 0;
+// Field-book drawing palette: ink line, flat fills, hatching. No filters, no gradients.
 function dPal() {
   const light = document.body.classList.contains('light');
   return light ? {
-    ink:'#12161f', sub:'#5c6474', line:'#c7cedb', panel:'#eef1f6',
-    gold:'#9c7a08', goldlt:'#b8912a', blue:'#2563a8', green:'#2c6e4a',
-    red:'#b03030', teal:'#0e7a6c', earth:'#c9b48a', earthd:'#a8895a',
-    pipe:'#6b7686', stroke:'#8b94a6'
+    ink:'#16222e', sub:'#44535d', paper:'#eef5ea', post:'#f5c400', blue:'#1f4e8c',
+    green:'#1e6b3c', red:'#b3261e', hatch:'#7d8f7f', tint:'#d5e3cf', line:'#8ea390'
   } : {
-    ink:'#f4f7fc', sub:'#9aa3b4', line:'#2e3340', panel:'#1a1d24',
-    gold:'#c8960a', goldlt:'#e8b020', blue:'#5a9fd4', green:'#5a9870',
-    red:'#c04545', teal:'#2ab09e', earth:'#5a4a30', earthd:'#3d3220',
-    pipe:'#8b94a6', stroke:'#6a7280'
+    ink:'#e9efe9', sub:'#a9b6af', paper:'#272d2b', post:'#f5c400', blue:'#8fbcf0',
+    green:'#6fcf97', red:'#ff8a80', hatch:'#5d6a64', tint:'#323a37', line:'#55605b'
   };
 }
+function dHatch(id, p) {
+  return `<pattern id="${id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="${p.hatch}" stroke-width="1"/></pattern>`;
+}
 
-// ── Easement cross-section: permanent vs temporary ROW over buried pipe ──
+// Section through the easement: permanent strip, temporary workspace, depth of cover
 function diagEasement() {
-  const p = dPal();
-  const light = document.body.classList.contains('light');
-  const uid = 'ez' + (++diagSeq);
-  return `<svg viewBox="0 0 320 210" role="img" aria-label="Easement cross-section diagram">
-    <defs>
-      <linearGradient id="${uid}-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${light ? '#dce8f5' : '#1a2434'}"/>
-        <stop offset="1" stop-color="${light ? '#eef4fb' : '#12161f'}"/>
-      </linearGradient>
-      <linearGradient id="${uid}-earth" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${light ? '#cdb890' : '#4a3d26'}"/>
-        <stop offset="1" stop-color="${light ? '#b39d6f' : '#2a2114'}"/>
-      </linearGradient>
-      <linearGradient id="${uid}-perm" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${p.goldlt}" stop-opacity="0.65"/>
-        <stop offset="1" stop-color="${p.gold}" stop-opacity="0.35"/>
-      </linearGradient>
-      <radialGradient id="${uid}-pipe" cx="0.35" cy="0.3" r="0.85">
-        <stop offset="0" stop-color="${light ? '#c8d0dc' : '#c2ccda'}"/>
-        <stop offset="0.5" stop-color="${p.pipe}"/>
-        <stop offset="1" stop-color="${light ? '#5a6472' : '#3a424e'}"/>
-      </radialGradient>
-      <filter id="${uid}-soft" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="${light ? 0.18 : 0.5}"/>
-      </filter>
-      <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="2.4" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-
-    <!-- sky + earth -->
-    <rect x="10" y="26" width="300" height="66" fill="url(#${uid}-sky)" rx="3"/>
-    <rect x="10" y="92" width="300" height="94" fill="url(#${uid}-earth)" rx="3"/>
-    <!-- soil texture strata -->
-    <g stroke="${light ? '#00000018' : '#00000030'}" stroke-width="1">
-      <line x1="14" y1="112" x2="306" y2="112" stroke-dasharray="2 9"/>
-      <line x1="14" y1="134" x2="306" y2="134" stroke-dasharray="2 13"/>
-      <line x1="14" y1="158" x2="306" y2="158" stroke-dasharray="2 8"/>
-    </g>
-    <!-- ground line with highlight -->
-    <line x1="10" y1="92" x2="310" y2="92" stroke="${p.ink}" stroke-width="2.5"/>
-    <line x1="10" y1="90.5" x2="310" y2="90.5" stroke="${light ? '#ffffff88' : '#ffffff22'}" stroke-width="1"/>
-
-    <!-- grass tufts on surface -->
-    <g stroke="${p.green}" stroke-width="1.5" opacity="0.8" fill="none">
-      <path d="M232 91 q-2 -6 1 -9 M236 91 q1 -6 4 -8 M240 91 q3 -5 2 -9"/>
-      <path d="M258 91 q-2 -6 1 -9 M262 91 q1 -6 4 -8"/>
-    </g>
-    <!-- little house -->
-    <g filter="url(#${uid}-soft)">
-      <path d="M280 90 v-11 h13 v11" fill="none" stroke="${p.sub}" stroke-width="1.5"/>
-      <path d="M278 79 l8.5 -7 l8.5 7 z" fill="${light ? '#d8c9a8' : '#3a3020'}" stroke="${p.sub}" stroke-width="1.5"/>
-    </g>
-
-    <!-- temporary construction band -->
-    <rect x="42" y="72" width="176" height="20" fill="${p.blue}" opacity="0.22" rx="2"/>
-    <line x1="42" y1="72" x2="42" y2="92" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <line x1="218" y1="72" x2="218" y2="92" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="3 3"/>
-    <!-- permanent band over pipe, gradient + glow -->
-    <rect x="100" y="72" width="60" height="20" fill="url(#${uid}-perm)" rx="2" filter="url(#${uid}-glow)"/>
-    <line x1="100" y1="46" x2="100" y2="156" stroke="${p.gold}" stroke-width="1.5" opacity="0.9"/>
-    <line x1="160" y1="46" x2="160" y2="156" stroke="${p.gold}" stroke-width="1.5" opacity="0.9"/>
-
-    <!-- buried pipe: dimensional -->
-    <g filter="url(#${uid}-soft)">
-      <circle cx="130" cy="126" r="17" fill="url(#${uid}-pipe)"/>
-      <circle cx="130" cy="126" r="17" fill="none" stroke="${light ? '#4a5260' : '#20262e'}" stroke-width="2"/>
-      <circle cx="130" cy="126" r="9" fill="${light ? '#1a1e26' : '#0d0f14'}"/>
-      <circle cx="130" cy="126" r="9" fill="none" stroke="${p.goldlt}" stroke-width="1.5" opacity="0.7"/>
-      <!-- animated product flow -->
-      <line class="cd-flow" x1="121" y1="126" x2="139" y2="126" stroke="${p.goldlt}" stroke-width="3" stroke-linecap="round"/>
-      <!-- specular highlight -->
-      <ellipse cx="124" cy="119" rx="4" ry="2.5" fill="#ffffff" opacity="${light ? 0.55 : 0.35}"/>
-    </g>
-
-    <!-- permanent ROW bracket + label (top) -->
-    <text x="130" y="18" text-anchor="middle" class="cd-label-h" fill="${p.gold}" filter="url(#${uid}-glow)">Permanent ROW</text>
-    <path d="M100 34 h60 M100 30 v8 M160 30 v8" stroke="${p.gold}" stroke-width="1.5" fill="none"/>
-
-    <!-- surface-use note -->
-    <text x="264" y="52" text-anchor="middle" class="cd-label" fill="${p.sub}">owner keeps</text>
-    <text x="264" y="65" text-anchor="middle" class="cd-label" fill="${p.sub}">surface use</text>
-    <text x="130" y="130" text-anchor="middle" class="cd-label" fill="${light ? '#e8b020' : '#e8b020'}" opacity="0.9" font-size="9">product</text>
-
-    <!-- temporary bracket + label (bottom) -->
-    <path d="M42 180 h176 M42 176 v8 M218 176 v8" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
-    <text x="130" y="200" text-anchor="middle" class="cd-label" fill="${p.blue}">Temporary construction workspace (expires)</text>
+  const p = dPal(); const h = 'eh' + (++diagSeq);
+  return `<svg viewBox="0 0 320 214" role="img" aria-label="Section through a pipeline easement showing the permanent strip, the temporary workspace and the depth of cover">
+    <defs>${dHatch(h, p)}</defs>
+    <rect x="8" y="112" width="304" height="78" fill="url(#${h})"/>
+    <line x1="8" y1="112" x2="312" y2="112" stroke="${p.ink}" stroke-width="2"/>
+    <rect x="98" y="112" width="64" height="78" fill="${p.post}" opacity="0.22"/>
+    <line x1="98" y1="64" x2="98" y2="190" stroke="${p.ink}" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <line x1="162" y1="64" x2="162" y2="190" stroke="${p.ink}" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <line x1="194" y1="96" x2="194" y2="190" stroke="${p.blue}" stroke-width="1.2" stroke-dasharray="2 4"/>
+    <line x1="98" y1="70" x2="162" y2="70" stroke="${p.ink}" stroke-width="1.5"/>
+    <path d="M98 66 v8 M162 66 v8" stroke="${p.ink}" stroke-width="1.5"/>
+    <text x="130" y="42" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">Permanent</text>
+    <text x="130" y="58" text-anchor="middle" class="cd-label" fill="${p.ink}" style="font-size:13px">50 ft</text>
+    <line x1="162" y1="90" x2="194" y2="90" stroke="${p.blue}" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <path d="M194 86 v8" stroke="${p.blue}" stroke-width="1.5"/>
+    <text x="168" y="64" class="cd-label-h" fill="${p.blue}" style="font-size:13px">Temporary</text>
+    <text x="168" y="80" class="cd-label" fill="${p.blue}" style="font-size:13px">25 ft, expires</text>
+    <circle cx="130" cy="158" r="13" fill="${p.post}" stroke="${p.ink}" stroke-width="2"/>
+    <line x1="74" y1="112" x2="74" y2="145" stroke="${p.ink}" stroke-width="1.3"/>
+    <path d="M70 112 h8 M70 145 h8" stroke="${p.ink}" stroke-width="1.3"/>
+    <line x1="74" y1="145" x2="117" y2="145" stroke="${p.ink}" stroke-width="0.9" stroke-dasharray="2 3"/>
+    <rect x="12" y="120" width="52" height="18" fill="${p.paper}"/>
+    <text x="38" y="133" text-anchor="middle" class="cd-label" fill="${p.ink}" style="font-size:13px">cover</text>
+    <path d="M262 112 v-20 l14 -11 l14 11 v20 M271 112 v-11 h10 v11" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M22 112 q2 -11 5 -13 M30 112 q1 -12 5 -15 M40 112 q2 -10 5 -12 M50 112 q1 -11 4 -13" fill="none" stroke="${p.green}" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="160" y="208" text-anchor="middle" class="cd-label" fill="${p.sub}" style="font-size:13px">The owner keeps using the surface.</text>
   </svg>`;
 }
 
+// Split estate: one parcel, two owners
 function diagSplitEstate() {
-  const p = dPal();
-  const light = document.body.classList.contains('light');
-  const uid = 'se' + (++diagSeq);
-  return `<svg viewBox="0 0 320 200" role="img" aria-label="Split estate diagram">
-    <defs>
-      <linearGradient id="${uid}-surf" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${p.green}" stop-opacity="${light ? 0.28 : 0.34}"/>
-        <stop offset="1" stop-color="${p.green}" stop-opacity="${light ? 0.12 : 0.14}"/>
-      </linearGradient>
-      <linearGradient id="${uid}-min" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${light ? '#c9b48a' : '#4a3d26'}" stop-opacity="${light ? 0.5 : 0.5}"/>
-        <stop offset="1" stop-color="${light ? '#a8895a' : '#2a2114'}" stop-opacity="${light ? 0.5 : 0.6}"/>
-      </linearGradient>
-      <linearGradient id="${uid}-pipe" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="${p.gold}"/>
-        <stop offset="0.5" stop-color="${p.goldlt}"/>
-        <stop offset="1" stop-color="${p.gold}"/>
-      </linearGradient>
-      <filter id="${uid}-soft" x="-20%" y="-20%" width="140%" height="140%">
-        <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="${light ? 0.16 : 0.45}"/>
-      </filter>
-      <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="2" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-
-    <!-- surface estate -->
-    <rect x="18" y="20" width="284" height="60" rx="5" fill="url(#${uid}-surf)" stroke="${p.green}" stroke-width="1.5" filter="url(#${uid}-soft)"/>
-    <text x="32" y="42" class="cd-label-h" fill="${p.green}">Surface Estate</text>
-    <text x="32" y="60" class="cd-label" fill="${p.sub}">Owner A: controls your ROW</text>
-    <!-- house + field icons -->
-    <g stroke="${p.green}" stroke-width="1.5" fill="none" opacity="0.85">
-      <path d="M256 62 l11 -9 l11 9 M259 62 v-8 h16 v8"/>
-      <path d="M232 62 q-2 -7 1 -10 M236 62 q1 -7 4 -9"/>
-    </g>
-
-    <!-- pipeline crossing surface, glowing -->
-    <g filter="url(#${uid}-glow)">
-      <rect x="18" y="93" width="284" height="7" rx="3.5" fill="url(#${uid}-pipe)"/>
-      <line class="cd-flow" x1="26" y1="96.5" x2="294" y2="96.5" stroke="${light ? '#fff' : '#fff'}" stroke-width="1.5" opacity="0.5"/>
-    </g>
-    <text x="160" y="116" text-anchor="middle" class="cd-label" fill="${p.gold}">pipeline crosses the surface</text>
-
-    <!-- division line -->
-    <line x1="18" y1="126" x2="302" y2="126" stroke="${p.ink}" stroke-width="1.5" stroke-dasharray="5 4"/>
-
-    <!-- mineral estate -->
-    <rect x="18" y="130" width="284" height="60" rx="5" fill="url(#${uid}-min)" stroke="${p.stroke}" stroke-width="1.5" filter="url(#${uid}-soft)"/>
-    <text x="32" y="152" class="cd-label-h" fill="${p.goldlt}">Mineral Estate</text>
-    <text x="32" y="170" class="cd-label" fill="${p.sub}">Owner B: separate interest below</text>
-    <!-- mineral deposits with glow -->
-    <g filter="url(#${uid}-glow)">
-      <circle cx="250" cy="160" r="3.5" fill="${p.goldlt}"/>
-      <circle cx="266" cy="170" r="3" fill="${p.goldlt}"/>
-      <circle cx="258" cy="178" r="3.5" fill="${p.goldlt}"/>
-      <circle cx="276" cy="156" r="2.5" fill="${p.goldlt}"/>
-      <circle cx="272" cy="172" r="2.5" fill="${p.goldlt}"/>
-    </g>
+  const p = dPal(); const h = 'sh' + (++diagSeq);
+  return `<svg viewBox="0 0 320 220" role="img" aria-label="Split estate: one owner holds the surface and a different owner holds the minerals below">
+    <defs>${dHatch(h, p)}</defs>
+    <rect x="8" y="132" width="304" height="78" fill="url(#${h})"/>
+    <line x1="8" y1="96" x2="312" y2="96" stroke="${p.ink}" stroke-width="2"/>
+    <line x1="8" y1="132" x2="312" y2="132" stroke="${p.red}" stroke-width="1.6" stroke-dasharray="10 4 2 4"/>
+    <path d="M250 96 v-22 l15 -12 l15 12 v22 M260 96 v-12 h10 v12" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M210 96 q2 -11 5 -13 M219 96 q1 -12 5 -15 M229 96 q2 -10 5 -12" fill="none" stroke="${p.green}" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="16" y="34" class="cd-label-h" fill="${p.ink}" style="font-size:13px">Surface estate</text>
+    <text x="16" y="52" class="cd-label" fill="${p.ink}" style="font-size:13px">Owner A signs your easement</text>
+    <circle cx="170" cy="113" r="9" fill="${p.post}" stroke="${p.ink}" stroke-width="2"/>
+    <text x="16" y="82" class="cd-label" fill="${p.sub}" style="font-size:13px">your pipeline</text>
+    <line x1="100" y1="80" x2="162" y2="108" stroke="${p.sub}" stroke-width="1"/>
+    <rect x="12" y="142" width="200" height="48" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.2"/>
+    <text x="20" y="161" class="cd-label-h" fill="${p.ink}" style="font-size:13px">Mineral estate</text>
+    <text x="20" y="180" class="cd-label" fill="${p.ink}" style="font-size:13px">Owner B: flag it to legal</text>
+    <path d="M246 168 l8 -9 l8 9 l-8 9 z M276 190 l7 -8 l7 8 l-7 8 z M270 152 l5 -6 l5 6 l-5 6 z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.4"/>
+    <text x="304" y="127" text-anchor="end" class="cd-label" fill="${p.red}" style="font-size:13px">severed by deed</text>
   </svg>`;
 }
 
-
-// ── Chain of title: timeline of deeds, with a visible break ──
+// Chain of title: recorded deeds in order, with a break
 function diagChainOfTitle() {
   const p = dPal();
-  const light = document.body.classList.contains('light');
-  const uid = 'ct' + (++diagSeq);
-  return `<svg viewBox="0 0 320 170" role="img" aria-label="Chain of title diagram">
-    <defs>
-      <linearGradient id="${uid}-ok" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${p.green}" stop-opacity="0.35"/>
-        <stop offset="1" stop-color="${p.green}" stop-opacity="0.15"/>
-      </linearGradient>
-      <linearGradient id="${uid}-bad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="${p.red}" stop-opacity="0.35"/>
-        <stop offset="1" stop-color="${p.red}" stop-opacity="0.15"/>
-      </linearGradient>
-      <filter id="${uid}-soft" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="${light ? 0.16 : 0.45}"/>
-      </filter>
-      <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <text x="160" y="18" text-anchor="middle" class="cd-label-h cd-title" fill="${p.gold}">Chain of Title</text>
-    <!-- connecting spine -->
-    <line x1="42" y1="70" x2="150" y2="70" stroke="${p.green}" stroke-width="2.5"/>
-    <!-- break gap -->
-    <line x1="150" y1="70" x2="210" y2="70" stroke="${p.red}" stroke-width="2.5" stroke-dasharray="4 5"/>
-    <line x1="210" y1="70" x2="286" y2="70" stroke="${p.stroke}" stroke-width="2.5" stroke-dasharray="2 4" opacity="0.5"/>
-    <!-- deed cards -->
-    ${[['1962','A→B',52,'ok'],['1988','B→C',110,'ok']].map(([yr,tr,x,st]) =>
-      `<g filter="url(#${uid}-soft)"><rect x="${x-20}" y="52" width="40" height="36" rx="4" fill="url(#${uid}-${st})" stroke="${p.green}" stroke-width="1.3"/></g>
-       <text x="${x}" y="68" text-anchor="middle" class="cd-label" fill="${p.ink}" font-size="10">${yr}</text>
-       <text x="${x}" y="80" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="9">${tr}</text>`).join('')}
-    <!-- the break -->
-    <g filter="url(#${uid}-glow)">
-      <circle cx="180" cy="70" r="15" fill="url(#${uid}-bad)" stroke="${p.red}" stroke-width="1.5"/>
-      <text x="180" y="75" text-anchor="middle" fill="${p.red}" font-size="16" font-weight="700">?</text>
-    </g>
-    <text x="180" y="108" text-anchor="middle" class="cd-label-h" fill="${p.red}" font-size="9">BREAK</text>
-    <text x="180" y="120" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="8.5">unresolved heir</text>
-    <!-- present owner (uncertain) -->
-    <g filter="url(#${uid}-soft)"><rect x="248" y="52" width="40" height="36" rx="4" fill="none" stroke="${p.stroke}" stroke-width="1.3" stroke-dasharray="3 3"/></g>
-    <text x="268" y="68" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="10">today</text>
-    <text x="268" y="80" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="9">owner?</text>
-    <text x="160" y="150" text-anchor="middle" class="cd-label" fill="${p.sub}">A gap in the chain must be cured before an easement is valid.</text>
+  const deed = (x, yr, tr) => `<path d="M${x} 44 h34 l10 10 v42 h-44 z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M${x+34} 44 v10 h10" fill="none" stroke="${p.ink}" stroke-width="1.2"/>
+    <text x="${x+22}" y="72" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">${yr}</text>
+    <text x="${x+22}" y="88" text-anchor="middle" class="cd-label" fill="${p.ink}" style="font-size:13px">${tr}</text>
+    <text x="${x+22}" y="114" text-anchor="middle" class="cd-label" fill="${p.green}" style="font-size:13px">recorded</text>`;
+  return `<svg viewBox="0 0 320 158" role="img" aria-label="Chain of title: two recorded deeds, then a break where an heir was never resolved, then an uncertain owner today">
+    <line x1="56" y1="70" x2="96" y2="70" stroke="${p.ink}" stroke-width="2"/>
+    <line x1="140" y1="70" x2="240" y2="70" stroke="${p.red}" stroke-width="2" stroke-dasharray="5 5"/>
+    ${deed(12, '1962', 'A to B')}
+    ${deed(96, '1988', 'B to C')}
+    <circle cx="193" cy="70" r="19" fill="${p.paper}" stroke="${p.red}" stroke-width="2"/>
+    <text x="193" y="78" text-anchor="middle" class="cd-label-h" fill="${p.red}" style="font-size:22px">?</text>
+    <text x="193" y="110" text-anchor="middle" class="cd-label-h" fill="${p.red}" style="font-size:13px">Break</text>
+    <text x="193" y="126" text-anchor="middle" class="cd-label" fill="${p.red}" style="font-size:13px">heir unresolved</text>
+    <rect x="240" y="44" width="74" height="52" fill="none" stroke="${p.ink}" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="277" y="67" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">Today</text>
+    <text x="277" y="84" text-anchor="middle" class="cd-label" fill="${p.ink}" style="font-size:13px">who owns?</text>
+    <text x="160" y="150" text-anchor="middle" class="cd-label" fill="${p.sub}" style="font-size:13px">Cure the break before anyone signs.</text>
   </svg>`;
 }
 
-// ── Pipeline route across many parcels, many owners ──
+// Tract map: one route, five parcels, each with its own easement
 function diagRoute() {
   const p = dPal();
-  const light = document.body.classList.contains('light');
-  const uid = 'rt' + (++diagSeq);
-  const cols = [p.green, p.blue, p.teal, p.gold, p.stroke];
-  return `<svg viewBox="0 0 320 170" role="img" aria-label="Pipeline route across parcels">
-    <defs>
-      <filter id="${uid}-glow" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <text x="160" y="18" text-anchor="middle" class="cd-label-h cd-title" fill="${p.gold}">One Route, Many Owners</text>
-    <!-- parcel plots -->
-    ${[0,1,2,3,4].map(i => {
-      const x = 20 + i*58; const col = cols[i%cols.length];
-      return `<rect x="${x}" y="40" width="54" height="80" rx="3" fill="${col}" opacity="0.14" stroke="${col}" stroke-width="1.3"/>
-              <text x="${x+27}" y="112" text-anchor="middle" class="cd-label" fill="${col}" font-size="9">Owner ${String.fromCharCode(65+i)}</text>`;
-    }).join('')}
-    <!-- pipeline crossing all -->
-    <g filter="url(#${uid}-glow)">
-      <path d="M14 82 L74 74 L132 88 L190 72 L248 86 L306 78" fill="none" stroke="${p.gold}" stroke-width="3.5" stroke-linecap="round"/>
-      <path class="cd-flow" d="M14 82 L74 74 L132 88 L190 72 L248 86 L306 78" fill="none" stroke="${p.goldlt}" stroke-width="1.5" stroke-linecap="round"/>
-    </g>
-    <!-- signature markers at each parcel -->
-    ${[0,1,2,3,4].map(i => {
-      const x = 47 + i*58;
-      return `<circle cx="${x}" cy="${[80,78,82,79,83][i]}" r="4.5" fill="${p.gold}" stroke="${light?'#fff':'#1a1d24'}" stroke-width="1.3"/>`;
-    }).join('')}
-    <text x="160" y="150" text-anchor="middle" class="cd-label" fill="${p.sub}">Every parcel needs its own signed easement. Often hundreds.</text>
+  const xs = [10, 72, 128, 196, 250, 310];
+  const signed = [true, true, false, true, false];
+  const mid = i => (xs[i] + xs[i+1]) / 2;
+  return `<svg viewBox="0 0 320 176" role="img" aria-label="Tract map: one pipeline route crossing five parcels, three signed and two still open">
+    ${signed.map((s, i) => `<path d="M${xs[i]} ${22 + (i%2)*5} L${xs[i+1]} ${24 - (i%2)*4} L${xs[i+1]} 128 L${xs[i]} 128 Z" fill="${s ? p.paper : p.tint}" stroke="${p.ink}" stroke-width="1.5" stroke-linejoin="round"/>
+      <text x="${mid(i)}" y="44" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">T-${i+1}</text>
+      <text x="${mid(i)}" y="118" text-anchor="middle" class="cd-label" fill="${s ? p.green : p.red}" style="font-size:13px">${s ? 'signed' : 'open'}</text>`).join('')}
+    <path d="M4 82 L72 72 L128 88 L196 70 L250 86 L316 76" fill="none" stroke="${p.ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4 82 L72 72 L128 88 L196 70 L250 86 L316 76" fill="none" stroke="${p.post}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    ${[72, 128, 196, 250].map((x, i) => `<line x1="${x}" y1="132" x2="${x}" y2="140" stroke="${p.ink}" stroke-width="1.3"/>
+      <text x="${x}" y="153" text-anchor="middle" class="cd-label" fill="${p.sub}" style="font-size:13px">${['6+20','11+80','18+60','24+00'][i]}</text>`).join('')}
+    <line x1="10" y1="136" x2="310" y2="136" stroke="${p.ink}" stroke-width="1.3"/>
+    <text x="160" y="171" text-anchor="middle" class="cd-label" fill="${p.sub}" style="font-size:13px">No pipe goes in until every tract is signed.</text>
   </svg>`;
 }
 
-// ── Who signs: Ohio dower, spouse required even when off the deed ──
+// Who signs: Ohio dower
 function diagWhoSigns() {
   const p = dPal();
-  const light = document.body.classList.contains('light');
-  const uid = 'ws' + (++diagSeq);
-  return `<svg viewBox="0 0 320 196" role="img" aria-label="Who must sign, Ohio dower">
-    <defs>
-      <filter id="${uid}-soft" x="-30%" y="-30%" width="160%" height="160%">
-        <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#000" flood-opacity="${light ? 0.16 : 0.45}"/>
-      </filter>
-    </defs>
-    <text x="160" y="18" text-anchor="middle" class="cd-label-h cd-title" fill="${p.gold}">Who Must Sign in Ohio</text>
-    <!-- the deed -->
-    <g filter="url(#${uid}-soft)">
-      <rect x="112" y="30" width="96" height="46" rx="4" fill="${p.panel}" stroke="${p.stroke}" stroke-width="1.3"/>
-    </g>
-    <text x="160" y="48" text-anchor="middle" class="cd-label-h" fill="${p.ink}" font-size="9">THE DEED</text>
-    <text x="160" y="64" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="9">names: John only</text>
-    <!-- John: on deed, must sign -->
-    <g transform="translate(70,110)">
-      <circle cx="0" cy="-14" r="11" fill="${p.green}" opacity="0.9"/>
-      <path d="M-11 12 a11 13 0 0 1 22 0 z" fill="${p.green}" opacity="0.9"/>
-      <text x="0" y="34" text-anchor="middle" class="cd-label-h" fill="${p.green}" font-size="9">JOHN</text>
-      <text x="0" y="46" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="8">on deed ✓ signs</text>
-    </g>
-    <!-- Mary: not on deed, dower, still signs -->
-    <g transform="translate(250,110)">
-      <circle cx="0" cy="-14" r="11" fill="${p.gold}" opacity="0.9"/>
-      <path d="M-11 12 a11 13 0 0 1 22 0 z" fill="${p.gold}" opacity="0.9"/>
-      <text x="0" y="34" text-anchor="middle" class="cd-label-h" fill="${p.gold}" font-size="9">MARY</text>
-      <text x="0" y="46" text-anchor="middle" class="cd-label" fill="${p.sub}" font-size="8">not on deed, still signs</text>
-    </g>
-    <!-- dower connection -->
-    <path d="M196 76 Q232 80 243 90" fill="none" stroke="${p.gold}" stroke-width="1.5" stroke-dasharray="4 3"/>
-    <text x="264" y="50" text-anchor="middle" class="cd-label" fill="${p.gold}" font-size="8.5">dower right</text>
-    <text x="264" y="62" text-anchor="middle" class="cd-label" fill="${p.gold}" font-size="8.5">(ORC 2103.02)</text>
-    <line x1="124" y1="76" x2="79" y2="88" stroke="${p.green}" stroke-width="1.5"/>
-    <text x="160" y="186" text-anchor="middle" class="cd-label" fill="${p.sub}">In Ohio a spouse may need to sign even if not on the deed.</text>
+  const person = (x, fill) => `<circle cx="${x}" cy="100" r="11" fill="${fill}" stroke="${p.ink}" stroke-width="1.8"/>
+    <path d="M${x-17} 138 v-8 a17 15 0 0 1 34 0 v8 z" fill="${fill}" stroke="${p.ink}" stroke-width="1.8" stroke-linejoin="round"/>`;
+  const sig = x => `<line x1="${x-38}" y1="176" x2="${x+38}" y2="176" stroke="${p.ink}" stroke-width="1.3"/>
+    <text x="${x-38}" y="173" class="cd-label-h" fill="${p.ink}" style="font-size:13px">X</text>
+    <path d="M${x-24} 171 q5 -11 9 -1 q4 9 8 -3 q4 -10 8 2 q3 7 9 -4 q3 -5 7 1" fill="none" stroke="${p.blue}" stroke-width="1.6" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 320 214" role="img" aria-label="Who must sign in Ohio: the owner named on the deed and the spouse who is not, to release dower">
+    <path d="M104 10 h98 l14 14 v44 h-112 z" fill="${p.paper}" stroke="${p.ink}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M202 10 v14 h14" fill="none" stroke="${p.ink}" stroke-width="1.2"/>
+    <text x="160" y="34" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">The deed</text>
+    <text x="160" y="52" text-anchor="middle" class="cd-label" fill="${p.ink}" style="font-size:13px">John, married</text>
+    <line x1="124" y1="68" x2="82" y2="88" stroke="${p.ink}" stroke-width="1.6"/>
+    <path d="M196 68 Q226 72 238 88" fill="none" stroke="${p.red}" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="312" y="62" text-anchor="end" class="cd-label-h" fill="${p.red}" style="font-size:13px">Dower</text>
+    <text x="312" y="77" text-anchor="end" class="cd-label" fill="${p.red}" style="font-size:13px">ORC 2103.02</text>
+    ${person(72, p.paper)}
+    ${person(248, p.post)}
+    <text x="72" y="155" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">John: on the deed</text>
+    <text x="248" y="155" text-anchor="middle" class="cd-label-h" fill="${p.ink}" style="font-size:13px">Mary: not on it</text>
+    ${sig(72)}
+    ${sig(248)}
+    <text x="160" y="205" text-anchor="middle" class="cd-label" fill="${p.sub}" style="font-size:13px">Both sign. Hers releases dower.</text>
   </svg>`;
 }
 
@@ -2734,7 +3220,7 @@ const DIAGRAMS = {
 
 // Gallery order for the Concepts screen
 const GALLERY = [
-  { fn:diagEasement,     title:'Easement Cross-Section', cap:'Permanent ROW is a fixed legal width. Temporary construction workspace is wider and expires. The owner keeps surface use above the buried pipe.' },
+  { fn:diagEasement,     title:'Easement Cross-Section', cap:'Permanent ROW is a fixed legal width. Temporary workspace adds room beside it during construction, then expires. Depth of cover runs from the surface to the top of the pipe. The owner keeps surface use above it.' },
   { fn:diagSplitEstate,  title:'Split Estate',           cap:'Surface and mineral rights can be owned by different people. Your ROW deals with the surface owner, but severed minerals may bring a second interest into play.' },
   { fn:diagChainOfTitle, title:'Chain of Title',         cap:'Ownership passes deed to deed over time. A missing link, like an unprobated estate or an unresolved heir, is a defect that must be cured before an easement is valid.' },
   { fn:diagWhoSigns,     title:'Who Must Sign (Ohio)',   cap:'Every interest holder signs. In Ohio, dower rights (ORC 2103.02) mean a spouse may need to sign even when their name is not on the deed.' },
@@ -2859,6 +3345,41 @@ const DECK_CONFIG = {
     summaryLow:  "The advanced deck is harder. That is by design. If you are still building your foundation, run Decks 01 and 02 again before coming back to this one. The scenarios here assume the basics are solid."
   }
 
+  ,deck4: {
+    scenarios: DECK4_SCENARIOS,
+    label: "Deck 04 \xb7 Easement & Land",
+    labelCls: "label-deck4",
+    fillCls: "fill-deck4",
+    ctxCls: "ctx-deck4",
+    calloutAdv: true,
+    hoverCls: "deck4-hover",
+    btnNextCls: "btn-next-deck4",
+    ruleCls: "rule-deck4",
+    rlCls: "rl-deck4",
+    eyebrowCls: "re-deck4",
+    avgCls: "ra-deck4",
+    rl2Cls: "rl2-deck4",
+    restartCls: "br-deck4",
+    restartLabel: "Run Again: Different Cards",
+    axes: [
+      {name:"Document", key:"document", cls:"ar-0e"},
+      {name:"Land",     key:"land",     cls:"ar-1a"},
+      {name:"Process",  key:"process",  cls:"ar-0i"}
+    ],
+    chips: [
+      {label:"Document", key:"document", cls:"c-flag"},
+      {label:"Land",     key:"land",     cls:"c-grn"},
+      {label:"Process",  key:"process",  cls:"c-blue"}
+    ],
+    focusMap: {
+      "Document": "Reread your easement form with a pen. For each parcel you should be able to state the permanent width, the temporary workspace, the depth of cover, how many lines are allowed, what 'appurtenances' includes, and how the easement ends. If you cannot answer from the paragraph, you are not ready to present it.",
+      "Land": "Farm ground is damaged in three ways that do not show on the day: cut drain tile, mixed topsoil, and compaction from working wet soil. All three are prevented before or during construction, almost never after. Ask about tile at the first meeting and treat a mid-construction call from a farmer as urgent.",
+      "Process": "Know the Ohio order of events: survey notice, written notice of intent, written good faith offer, 30 days, petition, answer, mediation if asked, jury. Your file is the proof that each step happened. An oil and gas lease on the parcel goes to legal before you make an offer."
+    },
+    summaryHigh: "You can present the document and you understand what the project does to the ground it crosses. Agents who know the clauses and the farm side of the work are the ones landowners ask for by name on the next project.",
+    summaryMid:  "You have the outline. The misses are most likely answers given from memory instead of from the paragraph, or farm problems treated as something to settle later. Run it again and, on each card, ask what the paper says and what cannot be undone.",
+    summaryLow:  "This deck assumes the first three. If the role and the title work are not yet solid, go back to Decks 01 and 02, then return here with your easement form beside you."
+  }
 };
 
 let activeDeck = null;
@@ -2899,9 +3420,12 @@ function clearMissed(key, id) {
   const i = d.missed.indexOf(id);
   if (i >= 0) { d.missed.splice(i, 1); saveStore(); }
 }
+let storeOk = true;
 function saveStore() {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(memStore)); } catch(e) {}
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(memStore)); storeOk = true; } catch(e) { storeOk = false; }
+  return storeOk;
 }
+const NOSAVE = 'This browser is not saving. Send your notes before you close this tab.';
 function recordRun(deckKey, avg) {
   const d = deckRec(deckKey);
   d.runs += 1;
@@ -2914,7 +3438,7 @@ function recordRun(deckKey, avg) {
 }
 function refreshDeckStats() {
   const s = loadStore();
-  [['intro','stat-intro'],['adv','stat-adv'],['deck3','stat-deck3']].forEach(([k,id]) => {
+  [['intro','stat-intro'],['adv','stat-adv'],['deck3','stat-deck3'],['deck4','stat-deck4']].forEach(([k,id]) => {
     const el = document.getElementById(id);
     if (!el) return;
     const d = s.decks[k];
@@ -2960,7 +3484,7 @@ function startDeck(which) {
 
   showScreen('scenario-screen');
   renderScenario();
-  setNav(which === 'intro' ? 'd1' : which === 'adv' ? 'd2' : 'd3');
+  setNav(which === 'intro' ? 'd1' : which === 'adv' ? 'd2' : which === 'deck3' ? 'd3' : 'd4');
 }
 
 function restartDeck() {
@@ -2981,7 +3505,7 @@ function startReview(which) {
   axes = {};
   activeDeck.axes.forEach(a => axes[a.key] = 50);
   answered = false;
-  document.getElementById('header-deck-label').textContent = activeDeck.label + ' \u00b7 Review';
+  document.getElementById('header-deck-label').textContent = activeDeck.label.split(' \u00b7 ')[0] + ' \u00b7 Review';
   document.getElementById('header-deck-label').className = 'header-deck-label ' + activeDeck.labelCls;
   document.getElementById('progress-fill').className = 'progress-fill ' + activeDeck.fillCls;
   showScreen('scenario-screen');
@@ -2992,9 +3516,10 @@ function startReview(which) {
 function renderScenario() {
   answered = false;
   const s = deck[currentIndex];
+  setNoteCard(s, activeDeck.label);
   const total = deck.length;
   const pct = Math.round(((currentIndex+1)/total)*100);
-  document.getElementById('progress-label').textContent = `${currentIndex+1} / ${total}`;
+  document.getElementById('progress-label').textContent = `STA ${currentIndex+1}+00`;
   document.getElementById('progress-fill').style.width = pct + '%';
 
   const calloutCls = activeDeck.calloutAdv ? 'callout-box callout-adv' : 'callout-box';
@@ -3052,7 +3577,7 @@ function pick(idx) {
 
   const fp = document.getElementById('fp');
   fp.innerHTML = `
-    <div class="verdict ${good ? 'verdict-good' : 'verdict-bad'}">${good ? '✓ Right Call' : '✗ Not Quite'}</div>
+    <div class="verdict ${good ? 'verdict-good' : 'verdict-bad'}" data-sub="${(good ? 'Recorded' : 'Returned') + ' \u00b7 Sta ' + (currentIndex+1) + '+00 \u00b7 ' + s.id.toUpperCase()}">${good ? 'Right Call' : 'Not Quite'}</div>
     <div class="feedback-text">${good ? s.goodFeedback : s.badFeedback}</div>
     <div class="rule-box ${activeDeck.ruleCls}">
       <div class="rule-label ${activeDeck.rlCls}">Remember This</div>
@@ -3149,12 +3674,13 @@ function showScreen(id) {
 }
 
 function navTo(tab) {
-  const map = { home:'home-screen', guide:'guide-screen', glossary:'glossary-screen', help:'help-screen', practice:'practice-screen', concepts:'concepts-screen' };
+  const map = { home:'home-screen', guide:'guide-screen', glossary:'glossary-screen', help:'help-screen', practice:'practice-screen', concepts:'concepts-screen', about:'about-screen' };
   if (map[tab]) {
     showScreen(map[tab]);
     setNav(tab);
     if (tab === 'practice') renderPractice();
     if (tab === 'concepts') renderConcepts();
+    if (tab === 'about') renderAbout();
   }
 }
 
@@ -3175,7 +3701,8 @@ function renderPractice() {
   const cfg = [
     ['intro','Deck 01','pb-blue'],
     ['adv','Deck 02','pb-gold'],
-    ['deck3','Deck 03','pb-teal']
+    ['deck3','Deck 03','pb-teal'],
+    ['deck4','Deck 04','pb-flag']
   ];
   rows.innerHTML = cfg.map(([k,name,cls]) => {
     const n = (s.decks[k] && s.decks[k].missed) ? s.decks[k].missed.length : 0;
@@ -3183,6 +3710,7 @@ function renderPractice() {
       (n ? ' onclick="startReview(\'' + k + '\')"' : ' disabled') + '>' +
       name + ' \u00b7 ' + (n ? n + ' missed card' + (n===1?'':'s') : 'none missed') + '</button>';
   }).join('');
+  renderReady();
   renderProgress();
 }
 
@@ -3190,9 +3718,10 @@ function renderProgress() {
   const s = loadStore();
   const el = document.getElementById('prac-progress');
   const cfg = [
-    ['intro','Deck 01 \u00b7 Into the Field','#5a9fd4'],
-    ['adv','Deck 02 \u00b7 Title &amp; Legal','#e8b020'],
-    ['deck3','Deck 03 \u00b7 Advanced Field','#2ab09e']
+    ['intro','Deck 01 \u00b7 Into the Field','var(--blue-lt)'],
+    ['adv','Deck 02 \u00b7 Title &amp; Legal','var(--gold-lt)'],
+    ['deck3','Deck 03 \u00b7 Advanced Field','var(--teal-lt)'],
+    ['deck4','Deck 04 \u00b7 Easement &amp; Land','var(--flag-lt)']
   ];
   let out = '';
   cfg.forEach(([k,label,color]) => {
@@ -3211,7 +3740,7 @@ function renderProgress() {
       '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" preserveAspectRatio="none">' +
       '<line x1="' + PAD + '" y1="' + (H-PAD) + '" x2="' + (W-PAD) + '" y2="' + (H-PAD) + '" stroke="#252830" stroke-width="1"/>' +
       '<line x1="' + PAD + '" y1="' + (H/2).toFixed(1) + '" x2="' + (W-PAD) + '" y2="' + (H/2).toFixed(1) + '" stroke="#252830" stroke-width="1" stroke-dasharray="3,3"/>' +
-      '<polyline points="' + pts + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<polyline points="' + pts + '" fill="none" style="stroke:' + color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
       '</svg></div>';
   });
   el.innerHTML = out || '<div class="guide-block-text">Run each deck at least twice to see your score trend here.</div>';
@@ -3223,7 +3752,7 @@ function startStudy(which) {
   studyDeckKey = which;
   studyIdx = 0;
   const cfg = DECK_CONFIG[which];
-  document.getElementById('header-deck-label').textContent = cfg.label + ' \u00b7 Study';
+  document.getElementById('header-deck-label').textContent = cfg.label.split(' \u00b7 ')[0] + ' \u00b7 Study';
   document.getElementById('header-deck-label').className = 'header-deck-label ' + cfg.labelCls;
   document.getElementById('progress-fill').className = 'progress-fill ' + cfg.fillCls;
   showScreen('scenario-screen');
@@ -3234,8 +3763,9 @@ function renderStudy() {
   const cfg = DECK_CONFIG[studyDeckKey];
   const pool = cfg.scenarios;
   const s = pool[studyIdx];
+  setNoteCard(s, cfg.label);
   const total = pool.length;
-  document.getElementById('progress-label').textContent = (studyIdx+1) + ' / ' + total;
+  document.getElementById('progress-label').textContent = 'STA ' + (studyIdx+1) + '+00';
   document.getElementById('progress-fill').style.width = Math.round(((studyIdx+1)/total)*100) + '%';
   const calloutCls = cfg.calloutAdv ? 'callout-box callout-adv' : 'callout-box';
   document.getElementById('scenario-body').innerHTML =
@@ -3295,7 +3825,17 @@ const FLASH_TERMS = [
   ["Damage Payments","Compensation beyond easement value: crop damage, timber, fences, disrupted operations. Negotiated separately, documented carefully."],
   ["Subordination Agreement","A lender's consent giving your easement priority over their mortgage, so it survives foreclosure. Legal team obtains these."],
   ["Survivorship Deed","Ohio statutory form (ORC 5302.17), extremely common on farm properties. When one owner dies, the survivor takes the whole interest automatically: no probate. Verify with a recorded death certificate and your title attorney."],
-  ["Dower Rights","Ohio still recognizes dower (ORC 2103.02): a married person's spouse holds a potential 1/3 life interest regardless of whose name is on the deed. Check marital status on every parcel: the spouse likely must sign to release dower."]
+  ["Dower Rights","Ohio still recognizes dower (ORC 2103.02): a married person's spouse holds a potential 1/3 life interest regardless of whose name is on the deed. Check marital status on every parcel: the spouse likely must sign to release dower."],
+  ["Temporary Workspace","Extra width beside the permanent easement that the company uses only during construction and restoration. It is paid for separately and goes back to the owner when the work is finished. Know both widths on every parcel."],
+  ["Depth of Cover","The distance from the ground surface to the top of the pipe. Ohio State Extension cites a legal minimum of 24 inches in Ohio and recommends 48 to 60 inches on farmland."],
+  ["Appurtenances","The equipment that goes with a pipeline: markers, test stations, valves, meter sites. Most parcels get only markers. Check the alignment sheets before telling an owner that nothing will be above ground."],
+  ["Rod","A survey measure of 16.5 feet. Pipeline easements are often priced by the rod. A crossing of 1,320 feet is 80 rods."],
+  ["Drain Tile","Buried drainage lines that make much of Ohio's cropland farmable. A trench cuts every line it crosses. Ask about tile at the first meeting and get what you learn into the construction line list."],
+  ["Double Ditching","Stripping the topsoil and stockpiling it apart from the subsoil, then putting it back on top last. Mixed soil cannot be unmixed, so a mixing complaint during construction is urgent."],
+  ["Notice of Intent","In an Ohio appropriation, the written notice the company must deliver to the owner, in person or by certified mail, at least 30 days before it files in court (ORC 163.04)."],
+  ["Good Faith Offer","The written offer, with the appraisal, that an Ohio company must give the owner at least 30 days before filing a taking. The owner gets at least 10 days to respond. Under $10,000 a summary appraisal is allowed (ORC 163.04, 163.041)."],
+  ["Transfer-on-Death (TOD) Affidavit","Ohio allows property owners to record a TOD affidavit (ORC 5302.22) designating a beneficiary who automatically receives the property on death, without probate. The owner retains full control during their lifetime and can revoke or change it. In ROW work: if you find a recorded TOD affidavit, note it. The owner can still sign your easement, but the beneficiary designation may affect future title if the owner dies during or after the project. Flag it to your title attorney."],
+  ["Ohio Auditor / Three-Office System","Ohio property records are split across three county offices. The Recorder holds deeds, mortgages, and liens. This is the legal record of title. The Auditor holds ownership data, assessed values, parcel maps, and sales history, often the fastest starting point online. The Treasurer holds tax billing and delinquency records. For ROW work: start with the Auditor for parcel identification and ownership leads, then verify and run title through the Recorder. Most county Auditors offer free online parcel search. Recorder access varies by county: some post document images online, some charge, and older records may exist only at the courthouse."]
 ];
 let flashOrder = [], flashIdx = 0, flashFlipped = false;
 function startFlash() {
@@ -3312,12 +3852,13 @@ function startFlash() {
 function renderFlash() {
   const total = flashOrder.length;
   const t = FLASH_TERMS[flashOrder[flashIdx]];
+  setNoteCard(null);
   document.getElementById('progress-label').textContent = (flashIdx+1) + ' / ' + total;
   document.getElementById('progress-fill').style.width = Math.round(((flashIdx+1)/total)*100) + '%';
   document.getElementById('scenario-body').innerHTML =
     '<div class="type-badge type-title">Glossary Flashcards</div>' +
     '<div class="flash-hint">' + (flashFlipped ? 'Tap to see the term' : 'Tap to reveal the definition') + '</div>' +
-    '<div class="flash-card" onclick="flashFlip()">' +
+    '<div class="flash-card" role="button" tabindex="0" onclick="flashFlip()">' +
     (flashFlipped
       ? '<div class="flash-def">' + t[1] + '</div>'
       : '<div class="flash-term">' + t[0] + '</div>') +
@@ -3329,7 +3870,7 @@ function renderFlash() {
     '<button onclick="flashNext()"' + (flashIdx===total-1?' disabled':'') + '>Next \u2192</button>' +
     '</div>';
 }
-function flashFlip() { flashFlipped = !flashFlipped; renderFlash(); }
+function flashFlip() { const had = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('flash-card'); flashFlipped = !flashFlipped; renderFlash(); if (had) { const c = document.querySelector('.flash-card'); if (c) c.focus(); } }
 function flashPrev() { if (flashIdx > 0) { flashIdx--; flashFlipped = false; renderFlash(); } }
 function flashNext() { if (flashIdx < flashOrder.length-1) { flashIdx++; flashFlipped = false; renderFlash(); } }
 function flashShuffle() { flashOrder = shuffle(flashOrder); flashIdx = 0; flashFlipped = false; renderFlash(); toast('Shuffled'); }
@@ -3343,12 +3884,143 @@ function toast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
 }
+// ─── Where you stand (readiness across decks) ───
+function renderReady() {
+  const s = loadStore();
+  const el = document.getElementById('prac-ready'); if (!el) return;
+  const cfg = [['intro','Deck 01 · Into the Field'],['adv','Deck 02 · Title &amp; Legal'],['deck3','Deck 03 · Advanced Field'],['deck4','Deck 04 · Easement &amp; Land']];
+  const rows = cfg.map(([k,name]) => { const d = s.decks[k]; return { name, runs: d ? d.runs : 0, best: d ? d.best : 0 }; });
+  const ran = rows.filter(r => r.runs > 0);
+  let verdict;
+  if (!ran.length) verdict = 'Run a deck and your standing shows here.';
+  else if (ran.length < rows.length) verdict = ran.length + ' of ' + rows.length + ' decks run. Next up: ' + rows.find(r => !r.runs).name + '.';
+  else {
+    const low = rows.reduce((a,b) => b.best < a.best ? b : a);
+    verdict = low.best >= 80
+      ? 'Every deck at 80 or better. You can explain this job and the rules behind it. The next test is a working agent\'s questions.'
+      : 'Weakest: ' + low.name + ' at ' + low.best + '. Run it again, then clear its missed cards.';
+  }
+  el.innerHTML = rows.map(r => '<div class="ready-row"><span>' + r.name + '</span><b>' + (r.runs ? r.best : 'not run') + '</b></div>').join('') +
+    '<div class="guide-block-text" style="margin-top:0.6rem">' + verdict + '</div>';
+}
+
+// ─── Review notes (for a working agent) ───
+const NOTE_TAGS = ['Wrong answer marked right', 'Not how it is done', 'Law or fact is off', 'Unclear', 'Good card'];
+let noteCard = null, noteDeck = '', noteTag = '', noteDraft = {};
+function setNoteCard(s, deckLabel) {
+  noteCard = s || null; noteDeck = deckLabel || '';
+  const b = document.getElementById('note-btn'); if (!b) return;
+  const st = loadStore();
+  b.style.display = (st.review && noteCard) ? '' : 'none';
+  b.classList.toggle('has-note', !!(noteCard && st.notes && st.notes[noteCard.id]));
+}
+function toggleReview() {
+  const s = loadStore(); s.review = !s.review; const ok = saveStore(); renderAbout();
+  toast(!ok && s.review ? NOSAVE : s.review ? 'Review notes on. Look for Note at the top of each card.' : 'Review notes off');
+}
+function saveOverall(v) { const s = loadStore(); s.overall = v; saveStore(); }
+function openNote() {
+  if (!noteCard) return;
+  const s = loadStore(); const n = (s.notes && s.notes[noteCard.id]) || { tag:'', text:'' };
+  noteTag = n.tag;
+  document.getElementById('ns-title').textContent = 'Note on card ' + noteCard.id.toUpperCase();
+  document.getElementById('ns-text').value = (noteDraft[noteCard.id] !== undefined) ? noteDraft[noteCard.id] : n.text;
+  document.getElementById('ns-remove').style.display = (s.notes && s.notes[noteCard.id]) ? '' : 'none';
+  paintTags();
+  document.getElementById('note-sheet').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  fitSheet();
+  document.getElementById('ns-title').focus();
+}
+function paintTags() {
+  document.getElementById('ns-tags').innerHTML = NOTE_TAGS.map((t, i) =>
+    '<button class="ns-tag' + (t === noteTag ? ' on' : '') + '" onclick="pickTag(' + i + ')">' + t + '</button>').join('');
+}
+function pickTag(i) { noteTag = (noteTag === NOTE_TAGS[i]) ? '' : NOTE_TAGS[i]; paintTags(); }
+function closeNote() {
+  const sh = document.getElementById('note-sheet'); if (!sh.classList.contains('open')) return;
+  if (noteCard) noteDraft[noteCard.id] = document.getElementById('ns-text').value;
+  sh.classList.remove('open'); document.body.style.overflow = '';
+  const b = document.getElementById('note-btn'); if (b && b.style.display !== 'none') b.focus();
+}
+function fitSheet() {
+  const vv = window.visualViewport, sh = document.getElementById('note-sheet');
+  if (!vv || !sh.classList.contains('open')) return;
+  sh.style.top = vv.offsetTop + 'px'; sh.style.bottom = 'auto'; sh.style.height = vv.height + 'px';
+}
+function nsReveal() { setTimeout(() => { fitSheet(); const r = document.getElementById('ns-btns'); if (r && r.scrollIntoView) r.scrollIntoView({ block:'end' }); }, 350); }
+if (window.visualViewport) { visualViewport.addEventListener('resize', nsReveal); visualViewport.addEventListener('scroll', fitSheet); }
+function saveNote() {
+  if (!noteCard) return closeNote();
+  const text = document.getElementById('ns-text').value.trim();
+  if (!text && !noteTag) { toast('Pick a tag or write a line first'); return; }
+  const s = loadStore(); if (!s.notes) s.notes = {};
+  s.notes[noteCard.id] = { tag: noteTag, text: text, deck: noteDeck.replace(/&amp;/g, '&'), sit: String(noteCard.situation).replace(/<[^>]+>/g, '').slice(0, 70) };
+  const ok = saveStore(); closeNote(); delete noteDraft[noteCard.id]; setNoteCard(noteCard, noteDeck); toast(ok ? 'Note saved on ' + noteCard.id.toUpperCase() : NOSAVE);
+}
+function removeNote() {
+  const s = loadStore(); if (noteCard && s.notes) delete s.notes[noteCard.id];
+  saveStore(); closeNote(); if (noteCard) delete noteDraft[noteCard.id]; setNoteCard(noteCard, noteDeck); toast('Note removed');
+}
+function escHtml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function renderAbout() {
+  const s = loadStore(); const notes = s.notes || {}; const ids = Object.keys(notes);
+  const total = Object.keys(DECK_CONFIG).reduce((n, k) => n + DECK_CONFIG[k].scenarios.length, 0);
+  document.getElementById('about-counts').textContent = total + ' scenarios in ' + Object.keys(DECK_CONFIG).length + ' decks, ' + FLASH_TERMS.length + ' glossary terms, ' + GALLERY.length + ' diagrams. Version ' + BUILD + '.';
+  const w = document.getElementById('rv-warn'); if (w) { saveStore(); w.style.display = storeOk ? 'none' : ''; }
+  const tg = document.getElementById('rv-toggle');
+  tg.textContent = s.review ? 'Review notes are on. Tap to turn off' : 'Turn on review notes';
+  document.getElementById('rv-overall').value = s.overall || '';
+  document.getElementById('rv-count').textContent = ids.length ? ids.length + ' card note' + (ids.length === 1 ? '' : 's') : 'No card notes yet';
+  document.getElementById('rv-list').innerHTML = ids.map(id => { const n = notes[id];
+    return '<div class="rv-item"><b>' + id.toUpperCase() + '</b> ' + escHtml(n.tag || 'Note') + (n.text ? ': ' + escHtml(n.text) : '') + '</div>'; }).join('');
+}
+function notesText() {
+  const s = loadStore(); const notes = s.notes || {}; const ids = Object.keys(notes);
+  let out = 'Right-of-Way Agent: Field Training, ' + BUILD + '\nReview notes, ' + new Date().toLocaleDateString() + '\n';
+  out += '\nOverall: ' + ((s.overall || '').trim() || '(none)') + '\n';
+  ids.forEach(id => { const n = notes[id];
+    out += '\n[' + id.toUpperCase() + '] ' + (n.deck || '') + '\n"' + (n.sit || '') + '..."\n' + (n.tag || 'Note') + (n.text ? ': ' + n.text : '') + '\n'; });
+  if (!ids.length) out += '\n(no card notes)\n';
+  return out;
+}
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  return new Promise((res, rej) => { try {
+    const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); document.body.removeChild(ta); ok ? res() : rej();
+  } catch(e) { rej(e); } });
+}
+function sendNotes(how) {
+  const t = notesText();
+  if (how === 'share' && navigator.share) { navigator.share({ title: 'ROW training review notes', text: t }).catch(e => { if (e && e.name !== 'AbortError') copyText(t).then(() => toast('Notes copied. Paste them into a text or email.'), () => toast('Could not share or copy. Use Email notes.')); }); return; }
+  if (how === 'email') {
+    const long = t.length > 1800;
+    const body = long ? 'My notes are too long for this link, so they are copied. Press and hold here, then tap Paste.' : t;
+    const go = () => { location.href = 'mailto:motbuchanan.builds@gmail.com?subject=' + encodeURIComponent('ROW training review notes') + '&body=' + encodeURIComponent(body); };
+    if (long) copyText(t).then(() => { toast('Notes copied. Paste them into the email.'); setTimeout(go, 900); }, () => toast('Too long to email from here. Use Copy notes.'));
+    else go();
+    return;
+  }
+  copyText(t).then(() => toast('Notes copied. Paste them into a text or email.'), () => toast('Could not copy. Use Email notes.'));
+}
+// Keyboard: make tappable rows reachable and pressable
+(function keyAccess() {
+  document.querySelectorAll('div[onclick], span[onclick]').forEach(el => { el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0'); });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('div[onclick], span[onclick]')) { e.preventDefault(); e.target.click(); }
+    if (e.key === 'Escape') closeNote();
+  });
+})();
+setNoteCard(null);
+
 // ─── Version badge: tap to check for a newer build and install it ───
-const BUILD = (document.querySelector('meta[name="build"]') || {}).content || 'v12.0 \u00b7 Dec 1';
+const BUILD = (document.querySelector('meta[name="build"]') || {}).content || 'v14.1 \u00b7 Dec 2';
 const ON_WEB = location.protocol.indexOf('http') === 0;
 (function paintBadge() {
   const b = document.getElementById('version-badge');
   if (b) b.textContent = BUILD;
+  const tb = document.getElementById('tb-rev'); if (tb) tb.textContent = BUILD;
 })();
 function buildNum(s) { return parseFloat(String(s).replace(/^v/i, '')) || 0; }
 async function fetchLiveBuild() {
@@ -3372,7 +4044,7 @@ async function applyUpdate(live) {
 let versionBusy = false;
 async function toastVersion() {
   if (versionBusy) return;
-  if (!ON_WEB) { toast(BUILD + ' \u00b7 59 scenarios \u00b7 update check needs the web link'); return; }
+  if (!ON_WEB) { toast(BUILD + ' \u00b7 update check needs the web link'); return; }
   versionBusy = true;
   toast(BUILD + ' \u00b7 checking for a newer build');
   try {
@@ -3405,6 +4077,7 @@ if (ON_WEB) window.addEventListener('load', () => setTimeout(async () => {
 // ─── Theme ───
 function applyTheme(mode) {
   const isLight = mode === 'light';
+  const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = isLight ? '#d9e6d3' : '#1b1f1e';
   document.body.classList.toggle('light', isLight);
   const lbl = document.getElementById('theme-label');
   if (lbl) lbl.textContent = isLight ? 'Dark Mode' : 'Light Mode';
@@ -3417,7 +4090,7 @@ function applyTheme(mode) {
 }
 function toggleTheme() {
   const s = loadStore();
-  s.theme = (s.theme === 'light') ? 'dark' : 'light';
+  s.theme = document.body.classList.contains('light') ? 'dark' : 'light';
   saveStore();
   applyTheme(s.theme);
   if (document.getElementById('concepts-screen').classList.contains('active')) renderConcepts();
@@ -3429,16 +4102,16 @@ function toggleTheme() {
 const TOUR_STEPS = [
   { title: "Welcome to the Field",
     body: "This is a decision-based training system for becoming a Right-of-Way Agent: the person who secures legal permission for pipelines to cross private land. Everything here is built around Ohio law and practice. This quick tour shows you how it works." },
-  { title: "Three Decks, In Order",
-    body: "Deck 01 teaches the role: what the job is, how you conduct yourself. Deck 02 teaches title and legal work: deeds, liens, easements, Ohio property law. Deck 03 is advanced: permits, damage claims, complex situations. Run them in order your first time through." },
+  { title: "Four Decks, In Order",
+    body: "Deck 01 teaches the role: what the job is, how you conduct yourself. Deck 02 teaches title and legal work: deeds, liens, easements, Ohio property law. Deck 03 is advanced: permits, damage claims, complex situations. Deck 04 is the easement itself and the land under it. Run them in order your first time through." },
   { title: "Scenarios, Not Lectures",
     body: "Every card drops you into a real situation and asks what you would do. Pick an answer, get honest feedback, and learn the rule behind it. Wrong answers teach the most: read the feedback either way. Each run draws 10 scenarios, shuffled, so runs differ." },
   { title: "Your Progress Is Saved",
     body: "Each deck tracks three skill axes and saves your best score and run count on this device: nothing is transmitted anywhere. Watch your numbers climb as the reasoning becomes instinct." },
   { title: "The Reference Shelf",
-    body: "The Role Guide explains the job in plain English: read it first. The Glossary defines 20 terms including the Ohio-specific ones that surprise out-of-state candidates. Practice Modes adds missed-card review, a no-scoring study mode, and glossary flashcards. Help has a Getting Started wizard. Good luck out there." }
+    body: "The Role Guide explains the job in plain English: read it first. The Glossary defines 30 terms including the Ohio-specific ones that surprise people new to Ohio. Practice Modes adds missed-card review, a no-scoring study mode, and glossary flashcards. Help has a Getting Started wizard. Good luck out there." }
 ];
-let tourIdx = 0;
+let tourIdx = 0, tourThen = '';
 function startTour() {
   tourIdx = 0;
   showScreen('home-screen');
@@ -3464,6 +4137,7 @@ function endTour() {
   const s = loadStore();
   s.tourDone = true;
   saveStore();
+  if (tourThen) { const t = tourThen; tourThen = ''; navTo(t); window.scrollTo(0,0); }
 }
 
 // ─── Getting Started wizard ───
@@ -3473,9 +4147,9 @@ const WIZ = {
     { text: "I know almost nothing about this role yet.",
       rec: "<strong>Start with the Role Guide</strong> (5-minute read), then run <strong>Deck 01</strong> twice before touching anything else. The role has to make sense before the law does. When Deck 01 feels comfortable (scores holding above 70), move to Deck 02.", act: 'guide' },
     { text: "I understand the role. I need the title and legal knowledge.",
-      rec: "Skim the <strong>Glossary</strong> first, especially the four Ohio-specific terms at the bottom: dower rights alone will separate you from out-of-state candidates. Then run <strong>Deck 02</strong> until your Title IQ holds above 70. Come back to Deck 01 once to confirm the conduct rules are instinct.", act: 'glossary' },
+      rec: "Skim the <strong>Glossary</strong> first, especially the four Ohio-specific terms at the bottom: dower rights alone catches people new to Ohio. Then run <strong>Deck 02</strong> until your Title IQ holds above 70. Come back to Deck 01 once to confirm the conduct rules are instinct.", act: 'glossary' },
     { text: "I have an interview coming. Sharpen everything.",
-      rec: "Run all three decks once today to find your weakest axis: the results screen names it for you. Spend tomorrow re-running your weakest deck. Before the interview, re-read the <strong>Role Guide's non-negotiable rules</strong>. Interviewers probe exactly those: escalation, documentation, honesty, and never letting schedule pressure override property rights.", act: 'deck1' },
+      rec: "Run all four decks once today to find your weakest axis: the results screen names it for you. Spend tomorrow re-running your weakest deck. Before you walk in, re-read the <strong>Role Guide's non-negotiable rules</strong>. Interviewers probe exactly those: escalation, documentation, honesty, and never letting schedule pressure override property rights.", act: 'deck1' },
     { text: "I've done ROW-adjacent work before (utilities, land, title).",
       rec: "Jump into <strong>Deck 02</strong>: the Ohio-specific material (dower, survivorship deeds, the three-office records system) is where transplanted experience has gaps. Then run <strong>Deck 03</strong>; the regulatory and damage-settlement scenarios assume field maturity you already have.", act: 'deck2' }
   ]
@@ -3514,7 +4188,7 @@ function wizPick(i) {
 
 function setNav(active) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  const map = { home:'nav-home', d1:'nav-d1', d2:'nav-d2', d3:'nav-d3', guide:'nav-guide', glossary:'nav-glossary' };
+  const map = { home:'nav-home', d1:'nav-d1', d2:'nav-d2', d3:'nav-d3', d4:'nav-d4', guide:'nav-guide', glossary:'nav-glossary' };
   if (map[active]) { const el = document.getElementById(map[active]); if(el) el.classList.add('active'); }
   else document.getElementById('nav-home').classList.add('active');
 }
@@ -3607,6 +4281,7 @@ function handleLaunchParams() {
     const p = new URLSearchParams(location.search);
     const d = p.get('deck');
     const m = p.get('mode');
+    if (p.has('review')) { const st = loadStore(); st.review = true; saveStore(); tourThen = 'about'; if (st.tourDone) { tourThen = ''; setTimeout(() => navTo('about'), 120); } return false; }
     if (d && DECK_CONFIG[d]) { setTimeout(() => startDeck(d), 120); return true; }
     if (m === 'flash') { setTimeout(startFlash, 120); return true; }
   } catch(e) {}
@@ -3617,7 +4292,7 @@ function handleLaunchParams() {
 (function init() {
   refreshDeckStats();
   const s = loadStore();
-  applyTheme(s.theme || 'dark');
+  applyTheme(s.theme || 'light');
   const launched = handleLaunchParams();
   if (!s.tourDone && !launched) {
     setTimeout(startTour, 600);

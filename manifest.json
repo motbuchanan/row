@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0d0e10",
-  "theme_color": "#0d0e10",
+  "background_color": "#d9e6d3",
+  "theme_color": "#d9e6d3",
   "categories": [
     "education",
     "productivity"
@@ -47,8 +47,8 @@
       "url": "./index.html?deck=deck3"
     },
     {
-      "name": "Glossary Flashcards",
-      "url": "./index.html?mode=flash"
+      "name": "Deck 04: Easement & Land",
+      "url": "./index.html?deck=deck4"
     }
   ]
 }
